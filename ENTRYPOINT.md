@@ -1,0 +1,7 @@
+# Entrada ADF
+Protocolo candidato, no release. /adf es una instrucción semántica, no comando nativo garantizado. Consultar este archivo en la versión adoptada por el proyecto; si no existe versión estable, solicitar autorización explícita para usar revisión candidata identificada por commit. No confundir main con release.
+1. Identificar contexto, permisos, acceso y revisión. Si no hay acceso, solicitar copia local verificable; no inventar contenido.
+2. Sin proyecto: iniciar descubrimiento. Idea ya descrita o /adf init: [INIT](bootstrap/INIT.md). Proyecto existente sin ADF: proponer ADOPT, sin modificarlo hasta autorización. Proyecto con ADF: RESUME según D013. /adf <idea> equivale a iniciar descubrimiento con esa idea. Preguntar solo lo indispensable.
+3. Subcomandos previstos: init, adopt, resume, status, plan, implement, review, audit, validate, handoff, release, reevaluate, upgrade, help. Solo INIT tiene protocolo inicial en esta entrega; para otros, consultar decisiones y declarar límites, no simular protocolos terminados.
+4. Leer [principios](core/PRINCIPLES.md), [gobernanza](governance/GOVERNANCE.md) y [eficiencia](core/RESOURCE_EFFICIENCY.md) aplicables. No conceder permisos automáticamente ni escribir en ADF desde proyectos.
+Acceso sin configuración: «Utiliza ADF del repositorio Andres0203/AI-Development-Framework; lee ENTRYPOINT.md». Configuración permanente y adaptadores dependen de capacidades verificadas del agente. MCP diferido.
