@@ -1,4 +1,4 @@
-# Estado operativo
-DEL-001: implementación documental candidata, pendiente de verificación de persistencia y aceptación del PR. D001–D016 aprobadas; consolidación en decisions/DECISIONS.md. Riesgo medio, A3, rama feat/foundation-bootstrap. No se ha publicado v0.1.0.
-Próxima acción: comprobar los diez documentos, referencias y fidelidad a decisiones; revisar PR; luego DEL-002 (pruebas independientes de INIT sin contexto de conversación), DEL-003 (auditoría/correcciones), RELEASE-001. No declarar /adf operativo universalmente hasta validar capacidades.
-Bloqueos: ninguna prueba independiente realizada todavía; licencia pendiente; protocolos distintos de INIT y adaptadores no implementados. MCP diferido.
+# Estado operativo — 2026-12-19
+DEL-001-R1: correcciones autorizadas D017 en PR #1, rama feat/foundation-bootstrap. Base auditada 5a0a6918533ece7681f4aa0a43ab68069705a4e4. Estado de trabajo IN_REVIEW tras implementación y comprobaciones de retorno; reauditoría y aceptación pendientes. D001–D017 aprobadas, consolidación candidata; no release.
+Auditoría inicial: 5 ERROR, 10 WARNING, 8 INFO, CHANGES_REQUIRED. Correcciones propuestas en registro, gobernanza, INIT, entrada y políticas; cierre de hallazgos requiere reauditoría. No hacer merge hasta aceptación. Actualizar estado al integrar PR.
+Siguiente acción: verificar revisión final y fidelidad normativa, reauditar, aceptar; DEL-002 pruebas independientes de INIT; DEL-003 auditoría/correcciones; RELEASE-001. Licencia, CHANGELOG de release, protocolos distintos de INIT y adaptadores pendientes. MCP diferido.
