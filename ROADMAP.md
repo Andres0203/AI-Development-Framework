@@ -35,5 +35,5 @@ Riesgo medio; autonomía A3. Responsable de aceptación: Product Owner.
 | G4 | M: diez documentos y correcciones | Implementador | PR #1, R1 83d017ae; R2 revisada; R3 documental |
 | G5 | M: referencias, IDs, persistencia | Implementador | R2 bdcc861: 28/28 enlaces, 10/10 archivos; R3: 10 criterios definidos y lectura exacta verificada en 125a35f |
 | G6 | C: auditoría independiente exigida por PO | Independent Reviewer (Claude Code) | R2 bdcc861: APPROVED_WITH_CONDITIONS, 0 ERROR/CRITICAL; W-06 ratificado por PO; R2-01 corregido en 125a35f |
-| G7 | M: validación documental de entrega | Lead | R2 revisión diferencial sin regresiones; ratificación normativa aprobada; aceptación G8 pendiente; INIT experimental DEL-002 |
-| G8 | M: aceptación humana | PO | pendiente, no merge |
+| G7 | M: validación documental de entrega | Lead | R2 revisión diferencial sin regresiones; ratificación normativa aprobada; G8 aprobada por PO; INIT experimental DEL-002 |
+| G8 | M: aceptación humana | PO | G8 aprobada explícitamente por PO; integración autorizada |
