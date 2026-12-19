@@ -24,3 +24,6 @@ Cuota en unidad del proveedor, tokens entrada/salida, solicitudes, tiempo implem
 MUST reducir redundancia, MUST NOT sacrificar seguridad, privacidad, integridad, accesibilidad, mantenibilidad, requisitos, cobertura necesaria ni aceptación.
 ## .13 Integración
 Aplicar desde iniciación hasta retirada, en protocolos y plantillas según D015 del registro. Política canónica transversal; no duplicar ni crear metodología paralela.
+
+## Refinamientos D019–D021
+Aplicar [dirección](PROJECT_DIRECTION.md): reutilizar respuestas, agrupar decisiones materiales, investigar incertidumbre verificable y ejecutar unidades completas autorizadas sin pedir permisos repetidos. No introducir controles/documentos sin beneficio justificable en riesgo, calidad, trazabilidad, recuperación, retrabajo o eficiencia. Checkpoint obligatorio en B04/B09, decisión material no persistida, cambio de conversación/agente con trabajo no persistido o interrupción prevista; repositorio verificado sustituye checkpoint redundante. Preguntas y ajustes menores no requieren archivo adicional. Recuperar contexto mínimo y ampliar por dependencias, contradicción o riesgo.
