@@ -70,3 +70,6 @@ Los resúmenes anteriores se leen junto con estas disposiciones y las modificaci
 - D017.08: agentes gestionan taxonomías internamente; usuario interviene cuando aporta valor.
 - D017.09: referencias Git persistentes y verificables para candidatas adoptadas.
 - D017.10: síntesis nunca elimina disposiciones normativas vigentes.
+
+## ADF-D018 — Aprobada por PO, 2026-12-19
+Priorizar dirección e inicialización desde ChatGPT para v0.1.0, sin imponer proveedor ni alterar D004. EXP-01 y EXP-01C aportan evidencia preliminar; conservar bundle experimental sin oficializarlo. Mantener EXP-02 en ChatGPT, recuperación dentro de ChatGPT y EXP-05 como controles pendientes obligatorios. Diferir EXP-03 y transferencia entre proveedores EXP-04 a continuidad avanzada (v0.3.0); no declararlos cumplidos. Independencia metodológica permanece vigente; compatibilidad universal no condiciona v0.1.0. Autorizar DEL-003 agrupada: dirección y comunicación, roadmap visible, preguntas no redundantes, distinción propuesta/requisito, alcance, repositorio ADF solo lectura desde proyectos, criterios de salida y checkpoints. Validar correcciones antes de release.
