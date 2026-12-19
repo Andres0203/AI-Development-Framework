@@ -14,9 +14,11 @@ Fundación — módulo 00, dirección general. Objetivo provisional: v0.1.0. No 
 - Automatización progresiva y eficiencia de recursos.
 - Adopción incremental sin reiniciar proyectos existentes.
 
-## Decisión aprobada
+## Decisiones aprobadas
 
 ADF-D001 — 2026-12-19: mantener el repositorio público. No publicar credenciales, datos personales ni información confidencial de proyectos. La licencia queda pendiente de decisión.
+
+ADF-D002 — 2026-12-19: nombre oficial AI Development Framework (ADF); repositorio AI-Development-Framework; idioma de trabajo español; identificadores técnicos en inglés; documentación pública bilingüe progresivamente; versión objetivo v0.1.0; naturaleza metodológica y operativa. Las traducciones se incorporarán progresivamente para evitar duplicación e inconsistencias.
 
 ## Próximos pasos
 
