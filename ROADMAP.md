@@ -1,5 +1,6 @@
 # Roadmap
-- v0.1.0: núcleo, gobernanza, eficiencia, Bootstrap, entrada semántica y autodescubrimiento, versión verificable.
+Roadmap vigente según D010, refinado por D011–D015 y D017; sustituye objetivos de versión históricos de D005.
+- v0.1.0: núcleo, gobernanza, eficiencia, Bootstrap integrado en INIT (D017), entrada semántica y autodescubrimiento, versión verificable.
 - v0.2.0: protocolos operativos, subcomandos, plantillas, upgrade.
 - v0.3.0: continuidad avanzada y adaptadores.
 - v0.4.0: automatización de calidad e integridad.
