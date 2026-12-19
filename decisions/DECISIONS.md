@@ -1,5 +1,5 @@
 # Registro de decisiones
-Aprobadas por el Product Owner el 2026-12-19. Consolidación candidata DEL-001; vigencia formal tras verificación y aceptación. Estado común de decisiones: APPROVED y PERSISTED en rama candidata; VERIFIED y ACTIVE pendientes de revisión y aceptación. Texto histórico fijo: README.md@717f8c3103c164a412790f9cdd6fc6fc4e0e729c. Los estados de decisión son distintos de los estados de trabajo.
+Aprobadas por el Product Owner el 2026-12-19. Consolidación candidata DEL-001; ratificación normativa y aceptación formal aprobadas. Estado común de decisiones: APPROVED y PERSISTED en rama candidata; VERIFIED por revisión documental y ratificación del PO; ACTIVE al integrar en main (sin certificación de fidelidad histórica exhaustiva). Texto histórico fijo: README.md@717f8c3103c164a412790f9cdd6fc6fc4e0e729c. Los estados de decisión son distintos de los estados de trabajo.
 - ADF-D001: repositorio público; prohibido publicar secretos, datos personales o confidenciales; licencia pendiente.
 - ADF-D002: AI Development Framework, español, identificadores técnicos ingleses, objetivo v0.1.0; traducción diferida por D003.
 - ADF-D003: uso personal prioritario, distribución futura posible; licencia, comercialización, contribuciones externas, soporte, traducción completa e instalador universal diferidos.
