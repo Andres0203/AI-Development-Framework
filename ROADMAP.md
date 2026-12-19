@@ -40,3 +40,18 @@ Riesgo medio; autonomía A3. Responsable de aceptación: Product Owner.
 
 ## Repriorización D018
 DEL-002: evidencia preliminar de URL, RAW y bundle; comparación y transferencia entre proveedores diferidas a v0.3.0. DEL-003: consolidación de dirección y comunicación, alcance, B00, recuperación y eficiencia. Antes de RELEASE-001: validar INIT en ChatGPT, EXP-02, recuperación sin conversación original dentro de ChatGPT y EXP-05; no declarar compatibilidad universal. Bundle oficial diferido; prototipo conservado en rama experimental.
+
+## DEL-003 — Criterios aprobados
+Riesgo medio, A3, una entrega y PR. AC-003-01 preservar D001–D018; 02 incorporar 27 disposiciones D019–D021; 03 política canónica de dirección; 04 salidas B00–B12; 05 PL0–PL3; 06 evitar redundancia y ampliación no autorizada; 07 separar ámbitos; 08 recuperación entre conversaciones; 09 coherencia y referencias; 10 independencia y selección adaptativa; 11 evitar administración redundante; 12 explicitar pruebas pendientes/diferidas.
+Validación previa a release: VAL-01 INIT ChatGPT; VAL-02 /adf configurado; VAL-03 recuperación nueva conversación; VAL-04 independencia repositorios; VAL-05 versión; VAL-06 dirección/comunicación. Comparación y transferencia entre proveedores diferidas.
+| Puerta | Aplicabilidad y criterio | Responsable | Estado |
+|---|---|---|---|
+| G0 | M alcance DEL-003 | PO | aprobado |
+| G1 | M AC-003-01–12 | PO | aprobado |
+| G2 | M riesgo medio, viabilidad documental | Lead | aprobado; pruebas operativas pendientes |
+| G3 | C diseño documental relevante | PO | D019–D021 aprobadas |
+| G4 | M diez documentos | Implementador | verificar PR |
+| G5 | M integridad y referencias | Implementador | pendiente |
+| G6 | C revisión independiente según impacto | Lead | determinar antes de cierre |
+| G7 | M validación documental y pruebas aplicables | Lead | pendiente |
+| G8 | M aceptación | PO | pendiente |
