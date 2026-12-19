@@ -1,0 +1,3 @@
+# Instrucciones para agentes de ADF
+Si trabajas para un proyecto usuario, consulta [ENTRYPOINT](ENTRYPOINT.md) en la revisión adoptada; las instrucciones de mantenimiento siguientes solo rigen este repositorio ADF. Cada proyecto mantiene su propio AGENTS y versión ADF.
+Para mantenimiento: leer STATUS y revisión actual; consultar decisiones relevantes y políticas mediante referencias. No cambiar decisiones aprobadas sin autorización. Aplicar [principios](core/PRINCIPLES.md), [gobernanza](governance/GOVERNANCE.md), [eficiencia](core/RESOURCE_EFFICIENCY.md). Agrupar entregas, verificar cambios, declarar límites y actualizar estado. No publicar secretos, datos ni código de proyectos usuarios. No afirmar release, pruebas o auditoría sin evidencia.
