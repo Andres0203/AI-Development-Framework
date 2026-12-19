@@ -37,3 +37,6 @@ Riesgo medio; autonomía A3. Responsable de aceptación: Product Owner.
 | G6 | C: auditoría independiente exigida por PO | Independent Reviewer (Claude Code) | R2 bdcc861: APPROVED_WITH_CONDITIONS, 0 ERROR/CRITICAL; W-06 ratificado por PO; R2-01 corregido en 125a35f |
 | G7 | M: validación documental de entrega | Lead | R2 revisión diferencial sin regresiones; ratificación normativa aprobada; G8 aprobada por PO; INIT experimental DEL-002 |
 | G8 | M: aceptación humana | PO | G8 aprobada explícitamente por PO; integración autorizada |
+
+## Repriorización D018
+DEL-002: evidencia preliminar de URL, RAW y bundle; comparación y transferencia entre proveedores diferidas a v0.3.0. DEL-003: consolidación de dirección y comunicación, alcance, B00, recuperación y eficiencia. Antes de RELEASE-001: validar INIT en ChatGPT, EXP-02, recuperación sin conversación original dentro de ChatGPT y EXP-05; no declarar compatibilidad universal. Bundle oficial diferido; prototipo conservado en rama experimental.
