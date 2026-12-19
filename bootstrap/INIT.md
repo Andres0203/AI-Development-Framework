@@ -1,19 +1,28 @@
 # INIT — protocolo candidato
-Entrada mínima: idea u objetivo. Opcionales: nombre, repositorio, restricciones, presupuesto, plataforma, preferencias. Permisos: lectura e investigación autorizadas; escrituras solo tras autorización del alcance. Consultar ENTRYPOINT, principios, gobernanza, eficiencia y decisiones relevantes.
-| Paso | Procedimiento y salida |
+Entrada mínima: idea u objetivo. Opcionales: nombre, repositorio, restricciones, presupuesto, plataforma, preferencias. Consultar [entrada](../ENTRYPOINT.md), [principios](../core/PRINCIPLES.md), [gobernanza](../governance/GOVERNANCE.md), [eficiencia](../core/RESOURCE_EFFICIENCY.md) y [decisiones](../decisions/DECISIONS.md). DISCOVERY, FEASIBILITY, RESOURCE_SELECTION y PROJECT_SETUP se integran en INIT.
+## Procedimiento
+| Paso | Acción y salida mínima |
 |---|---|
-| B00 | Identificar versión/revisión ADF, permisos y reglas. |
-| B01 | Descubrir problema, usuarios, objetivo, restricciones y exclusiones; preguntar solo vacíos materiales. |
-| B02 | Investigar alternativas y evidencia, distinguir hipótesis. |
-| B03 | Clasificar complejidad/riesgo y perfil documental Essential/Standard/Advanced; justificar. |
-| B04 | Evaluar viabilidad, dependencias y experimentos necesarios; bloquear implementación si incertidumbre crítica. |
-| B05 | Comparar herramientas, tecnologías y agentes por tarea según D004/D015; documentar coste, capacidades, seguridad, límites y alternativas. |
-| B06 | Definir requisitos y aceptación verificable. |
-| B07 | Proponer arquitectura y contratos, justificar alternativas y riesgos. |
-| B08 | Definir roles, autonomía, aprobaciones, controles y excepciones. |
-| B09 | Planificar entregas funcionales, dependencias, pruebas y siguiente acción. |
-| B10 | Tras aprobación, preparar repositorio independiente y documentación según perfil D009; registrar versión/commit ADF, política manual, estado y decisiones. |
-| B11 | Verificar integridad, referencias, permisos, alcance y recuperabilidad según D016; leer de vuelta los cambios. |
-| B12 | Presentar evidencia, límites y estado; solicitar aceptación y activar solo tras controles aplicables. |
-Iterar pasos cuando surja evidencia nueva. No imponer herramientas, no modificar ADF, no iniciar implementación de producto sin autorización. Si faltan permisos, versión verificable o evidencia obligatoria, declarar bloqueo y dejar próxima acción.
-Aceptación: objetivo/requisitos/arquitectura/recursos/riesgos/plan aprobados según impacto; repositorio independiente con instrucciones, decisiones, estado y versión verificables; recuperación sin chat; sin secretos ni dependencias de proveedor obligatorias. Documentos de proyecto según D009, no crear archivos vacíos.
+| B00 | Identificar revisión ADF, permisos, confidencialidad y ubicación autorizada de checkpoint; registrar estos datos. |
+| B01 | Descubrir problema, usuarios, objetivo, restricciones y exclusiones; ficha de producto. |
+| B02 | Investigar alternativas sin exponer información confidencial; registro de fuentes, hipótesis y límites. |
+| B03 | Clasificar riesgo y perfil según gobernanza; justificación. |
+| B04 | Evaluar viabilidad, dependencias y experimentos; dictamen y bloqueos. |
+| B05 | Comparar herramientas, tecnologías y agentes por tarea según D004/D015; alternativas, coste, seguridad, evidencia y selección justificada. |
+| B06 | Requisitos identificados y criterios de aceptación verificables. |
+| B07 | Arquitectura propuesta, contratos, alternativas y riesgos. |
+| B08 | Roles, autonomía, aprobaciones, controles aplicables y excepciones. |
+| B09 | Plan de entregas, dependencias, pruebas y siguiente acción. |
+| B10 | Tras aprobación, preparar repositorio independiente y contrato documental inferior. |
+| B11 | Verificar integridad, referencias, permisos, alcance y recuperabilidad según D016; leer de vuelta cambios y registrar evidencia. |
+| B12 | Presentar evidencia, límites y estado; solicitar aceptación y activar solo tras puertas aplicables de gobernanza. |
+## Persistencia previa a B10
+Conservar salidas B00–B09 en un único checkpoint acumulativo en ubicación autorizada, local o archivo entregado al usuario para guardar fuera del chat. Actualizar al menos al cerrar B04 y B09, antes de cambio de agente o interrupción prevista, y ante decisión material. Incluir revisión ADF, ID provisional, paso, salidas, propuestas/aprobaciones diferenciadas, evidencias, restricciones, riesgos, pendientes y próxima acción. Sin secretos; si no existe almacenamiento autorizado, entregar checkpoint recuperable al usuario y confirmar conservación antes de avanzar a siguiente grupo. Al reanudar verificar referencia y continuar desde último paso comprobado. Transferir al repositorio en B10 sin duplicar fuentes.
+## Contrato documental mínimo v0.1.0
+Essential: README (objetivo, alcance, requisitos, arquitectura, recursos, seguridad/riesgos y validación, o enlaces a sus secciones canónicas); AGENTS (instrucciones, límites, referencia ADF y ENTRYPOINT); ROADMAP (entregas, dependencias, aceptación); STATUS (fase, entrega, estado, bloqueos, última decisión, próxima acción); docs/DECISIONS.md (ID, texto, estado de decisión, aprobación, fecha, modificaciones y evidencia). CHANGELOG al publicar primera versión.
+Standard: Essential más docs/REQUIREMENTS.md, ARCHITECTURE.md, RESOURCES.md, VALIDATION.md; DESIGN, SECURITY y RISKS cuando aplicables; README referencia en vez de duplicar.
+Advanced: Standard más SECURITY.md y RISKS.md, contratos y evidencia estructurada adecuados al producto; DESIGN si aplica.
+Todos: .adf/project.yaml mínimo con project_id, framework.name, framework.repository, framework.version (tag estable o candidate), framework.ref (commit verificable), framework.entrypoint, framework.update_policy (manual por defecto), schema_version (1). AGENTS referencia ese archivo y ENTRYPOINT en la revisión adoptada. .adf/policy.yaml y state.yaml estructurados se difieren hasta contrato posterior; mientras tanto política en AGENTS y estado canónico en STATUS. No inventar esquemas adicionales ni crear archivos vacíos. Registrar responsables, agentes, fase, bloque, calidad y revisión verificable donde corresponda. Si se adopta candidata, exigir autorización y referencia persistente (tag o rama retenida con commit verificable).
+## Permisos y aceptación
+Antes de B02 clasificar confidencialidad; si desconocida, no transmitir datos de proyecto a servicios externos hasta aclarar. Investigación pública genérica permitida dentro de autorización; escrituras solo tras aprobación del alcance. Iterar ante evidencia nueva. No modificar ADF ni iniciar implementación de producto sin autorización. Bloquear ante permisos, referencia o evidencia obligatoria ausentes.
+Aceptación: objetivos, requisitos, arquitectura, recursos, riesgos y plan aprobados según impacto; repositorio independiente con instrucciones, decisiones, estado y versión verificables; recuperación sin chat; controles G0–G8 aplicables registrados; sin secretos ni proveedor obligatorio.
