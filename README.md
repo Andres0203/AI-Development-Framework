@@ -7,6 +7,7 @@ Utiliza ADF del repositorio Andres0203/AI-Development-Framework@<tag|commit> y l
 
 ## Documentación
 - [Decisiones](decisions/DECISIONS.md)
+- [Dirección de proyectos](core/PROJECT_DIRECTION.md)
 - [Principios](core/PRINCIPLES.md)
 - [Eficiencia](core/RESOURCE_EFFICIENCY.md)
 - [Gobernanza](governance/GOVERNANCE.md)
