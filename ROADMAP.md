@@ -1,5 +1,5 @@
 # Roadmap
-Roadmap vigente según D010, refinado por D011–D015 y D017; sustituye objetivos de versión históricos de D005.
+Roadmap vigente según D010, refinado por D011–D015 y D017–D021; sustituye objetivos de versión históricos de D005.
 - v0.1.0: núcleo, gobernanza, eficiencia, Bootstrap integrado en INIT (D017), entrada semántica y autodescubrimiento, versión verificable.
 - v0.2.0: protocolos operativos, subcomandos, plantillas, upgrade.
 - v0.3.0: continuidad avanzada y adaptadores.
@@ -9,7 +9,7 @@ Roadmap vigente según D010, refinado por D011–D015 y D017; sustituye objetivo
 - v0.7.0: coordinación semiautónoma.
 - v1.0.0: estabilidad validada en proyectos reales.
 MCP futuro lejano, sin compromiso ni versión. Dashboard separado, no administración central.
-DEL-001 fundación documental; DEL-002 pruebas con agentes independientes; DEL-003 auditoría/correcciones; RELEASE-001 publicación tras aceptación. No hay release todavía.
+DEL-001 fundación documental; DEL-002 experimentación preliminar con alcance revisado por D018; DEL-003 consolidación/correcciones; RELEASE-001 publicación tras aceptación. No hay release todavía.
 
 ## Criterios de aceptación de DEL-001
 Criterios específicos de entrega, distintos de los criterios globales D008.
@@ -42,7 +42,21 @@ Riesgo medio; autonomía A3. Responsable de aceptación: Product Owner.
 DEL-002: evidencia preliminar de URL, RAW y bundle; comparación y transferencia entre proveedores diferidas a v0.3.0. DEL-003: consolidación de dirección y comunicación, alcance, B00, recuperación y eficiencia. Antes de RELEASE-001: validar INIT en ChatGPT, EXP-02, recuperación sin conversación original dentro de ChatGPT y EXP-05; no declarar compatibilidad universal. Bundle oficial diferido; prototipo conservado en rama experimental.
 
 ## DEL-003 — Criterios aprobados
-Riesgo medio, A3, una entrega y PR. AC-003-01 preservar D001–D018; 02 incorporar 27 disposiciones D019–D021; 03 política canónica de dirección; 04 salidas B00–B12; 05 PL0–PL3; 06 evitar redundancia y ampliación no autorizada; 07 separar ámbitos; 08 recuperación entre conversaciones; 09 coherencia y referencias; 10 independencia y selección adaptativa; 11 evitar administración redundante; 12 explicitar pruebas pendientes/diferidas.
+Riesgo medio, A3, una entrega y PR.
+| ID | Criterio | Evidencia requerida |
+|---|---|---|
+| AC-003-01 | Preservar D001–D018 | Comparación del registro anterior |
+| AC-003-02 | Incorporar 27 disposiciones D019–D021 | Correspondencia normativa |
+| AC-003-03 | Política canónica de dirección | PROJECT_DIRECTION y referencias |
+| AC-003-04 | Salidas B00–B12 | 13 criterios en INIT |
+| AC-003-05 | PL0–PL3 | Política de dirección |
+| AC-003-06 | Evitar redundancia y expansión no autorizada | Política y T01 |
+| AC-003-07 | Separar ámbitos | Política y T02 |
+| AC-003-08 | Recuperación entre conversaciones | Política y T03 |
+| AC-003-09 | Coherencia y referencias | Revisión documental |
+| AC-003-10 | Independencia y selección adaptativa | D004, D018 y T02 |
+| AC-003-11 | Evitar administración redundante | Revisión de impacto y T01 |
+| AC-003-12 | Pruebas pendientes y diferidas explícitas | Roadmap y STATUS |
 Validación previa a release: VAL-01 INIT ChatGPT; VAL-02 /adf configurado; VAL-03 recuperación nueva conversación; VAL-04 independencia repositorios; VAL-05 versión; VAL-06 dirección/comunicación. Comparación y transferencia entre proveedores diferidas.
 | Puerta | Aplicabilidad y criterio | Responsable | Estado |
 |---|---|---|---|
@@ -52,6 +66,9 @@ Validación previa a release: VAL-01 INIT ChatGPT; VAL-02 /adf configurado; VAL-
 | G3 | C diseño documental relevante | PO | D019–D021 aprobadas |
 | G4 | M diez documentos | Implementador | verificar PR |
 | G5 | M integridad y referencias | Implementador | pendiente |
-| G6 | C revisión independiente según impacto | Lead | determinar antes de cierre |
-| G7 | M validación documental y pruebas aplicables | Lead | pendiente |
+| G6 | C: no obligatoria para DEL-003, riesgo medio documental, sin código ni cambios de permisos reales; no se elimina revisión independiente exigida en otras entregas | Lead | justificación registrada; revisión interna no equivale a auditoría independiente |
+| G7 | M validación documental y operativa aplicable | Lead | documental: revisión y correcciones; operativa: T01–T03 pendientes; no cerrar hasta evidencia |
 | G8 | M aceptación | PO | pendiente |
+
+### Validación agrupada
+T01: INIT desde ChatGPT con /adf configurado, dirección y alcance (VAL-01,02,06). T02: repositorio ficticio independiente, referencia candidata persistente, verificar ADF sin escrituras desde proyecto (VAL-04,05). T03: nueva conversación sin original, recuperar decisiones, estado y siguiente acción autorizada (VAL-03). Sin implementación del producto. Registrar intervenciones, redundancias, evidencia, límites y resultados; no declarar éxito anticipado. G8 y release pendientes.
