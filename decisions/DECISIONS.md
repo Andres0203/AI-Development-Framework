@@ -1,85 +1,117 @@
-# Registro de decisiones
-Aprobadas por el Product Owner el 2026-12-19. Consolidación candidata DEL-001; ratificación normativa y aceptación formal aprobadas. Estado común de decisiones: APPROVED y PERSISTED en rama candidata; VERIFIED por revisión documental y ratificación del PO; ACTIVE al integrar en main (sin certificación de fidelidad histórica exhaustiva). Texto histórico fijo: README.md@717f8c3103c164a412790f9cdd6fc6fc4e0e729c. Los estados de decisión son distintos de los estados de trabajo.
-- ADF-D001: repositorio público; prohibido publicar secretos, datos personales o confidenciales; licencia pendiente.
-- ADF-D002: AI Development Framework, español, identificadores técnicos ingleses, objetivo v0.1.0; traducción diferida por D003.
-- ADF-D003: uso personal prioritario, distribución futura posible; licencia, comercialización, contribuciones externas, soporte, traducción completa e instalador universal diferidos.
-- ADF-D004: evaluar recursos por tarea según capacidades demostradas, adecuación, calidad, coste, seguridad, integración, mantenibilidad, restricciones; documentar alternativas, evidencia y límites; experimentar ante incertidumbre material. Sin proveedor obligatorio.
-- ADF-D005: transformar ideas en productos funcionales, verificables, seguros y mantenibles bajo dirección humana. OBJ-01 calidad, 02 continuidad, 03 reducir errores/regresiones/retrabajo, 04 trazabilidad, 05 selección, 06 eficiencia, 07 automatización, 08 multiproyecto, 09 independencia, 10 mejora empírica, 11 aprendizaje, 12 eventual distribución. Fases iterativas: iniciación, descubrimiento, viabilidad, recursos, requisitos, arquitectura, UX, planificación, implementación, verificación, validación real, despliegue, operación, evolución, retirada. Core, Governance, Intelligence, Knowledge, Quality, Automation, Analytics y Bootstrap. Modos manual/asistido/automatizado; sin APIs de IA ni servicios adicionales de pago obligatorios. Multiproyecto mediante metadatos propios, no administración central (D009).
-- ADF-D006: principios P01–P30 y precedencia en ../core/PRINCIPLES.md; incremental no implica microentregas (D015).
-- ADF-D007: roles, autonomía A0–A4, decisiones C0–C4, gates G0–G8, estados y escalamiento en ../governance/GOVERNANCE.md; aprobación agrupada D015.
-- ADF-D008: KPI01 trazabilidad crítica 100%, KPI02 decisiones estratégicas documentadas 100%, KPI03 aceptación verificada 100%, KPI04 vulnerabilidades críticas conocidas 0, KPI05 regresiones críticas conocidas 0, KPI11 evaluación inicial de recursos 100%, KPI12 controles obligatorios 100%. KPI06 primera aceptación, 07 retrabajo, 08 consumo IA, 09 intervención humana, 10 recuperación contexto, 13 administración ADF: sin metas numéricas hasta línea base (D015). Medir calidad, fiabilidad, rendimiento, seguridad, mantenibilidad, usabilidad, portabilidad, recuperación y testabilidad según proyecto. Métricas de agentes: aceptación, retrabajo, defectos escapados, coste y tiempo por entrega aceptada, cumplimiento, afirmaciones falsas, violaciones de alcance y eficacia de auditoría. DORA adaptado: frecuencia, lead time, tasa de fallo, recuperación, retrabajo de despliegue. AC: inicialización reproducible, recuperación sin chat, cambio de agente, estado/próxima acción, trazabilidad, detección de incumplimientos, independencia, proporcionalidad, comparación de recursos, mejora medible, sobrecarga razonable y actualización compatible. Casos candidatos: ADF, proyecto simple, mantenimiento, experimental y ciclo completo. Simplificar controles sin valor.
-- ADF-D009: arquitectura documental por fuentes canónicas; Markdown humano, YAML configuración/estado, JSON intercambio, JSON Schema validación, Git historial, CI evidencia. ADF: README, AGENTS, ROADMAP, STATUS, CHANGELOG; core, governance, intelligence, knowledge, quality, analytics, decisions, templates, schemas, automation, examples; crear solo contenido aprobado. Proyectos: README, AGENTS, ROADMAP, STATUS, CHANGELOG; docs/PRODUCT, REQUIREMENTS, ARCHITECTURE, DESIGN, SECURITY, VALIDATION, RESOURCES, DECISIONS, RISKS; .adf/project.yaml, policy.yaml, state.yaml; código/pruebas/CI según necesidad. Essential integra documentos; Standard separa requisitos, arquitectura, recursos y validación; Advanced separa seguridad/riesgos y contratos/evidencia estructurados. STATUS derivado del estado estructurado cuando exista. Detectar incoherencias y evitar duplicación.
-- ADF-D009.1: cada proyecto independiente conserva sus propios documentos, código y configuración; no modifica ADF.
-- ADF-D009.2: Bootstrap como subsistema de entrada; INIT, DISCOVERY, FEASIBILITY, RESOURCE_SELECTION y PROJECT_SETUP; prioridad v0.1.0, inicialmente documental.
-- ADF-D009.3: Dashboard de agregación de solo lectura y Resource Registry operativos separados de ADF.
-- ADF-D009.4: versión explícita por proyecto; mejoras metodológicas solo mediante aprobación en ADF; lecciones de proyectos son propuestas, no cambios automáticos.
-- ADF-D010: inicialización universal B00–B12 en ../bootstrap/INIT.md. Operaciones INIT, ADOPT, RESUME, PLAN, IMPLEMENT, REVIEW, AUDIT, VALIDATE, HANDOFF, RELEASE, REEVALUATE, STATUS, UPGRADE; protocolos con entradas, permisos, procedimiento, salidas, aceptación, escalamiento y documentos afectados. Adaptadores por capacidad; roadmap actualizado.
-- ADF-D011: /adf activación semántica, no comando nativo garantizado; enrutamiento contextual, subcomandos y ayuda; [ENTRYPOINT.md](../ENTRYPOINT.md) canónico.
-- ADF-D012: acceso por repositorio público, configuración permanente opcional, autodescubrimiento desde AGENTS, copia local verificable; no permisos automáticos. MCP futuro lejano sin versión ni compromiso.
-- ADF-D013: CTX-0 identidad/instrucciones/estado; CTX-1 requisitos/decisiones relevantes; CTX-2 arquitectura/dependencias/evidencia; CTX-3 integral cuando justificado. RESUME identifica repo, versión, revisión, bloque, requisitos, pendientes y siguiente acción autorizada; no repetir cierres. HANDOFF incluye proyecto, versión, rama/commit, tarea, alcance, restricciones, decisiones, archivos, evidencias, pendientes, riesgos, aceptación y siguiente acción; ampliado por D015. No secretos.
-- ADF-D014: SemVer; cambios incompatibles 0.x explícitos; versiones independientes de framework/producto/esquema. Nuevos proyectos usan última estable publicada; existentes versión adoptada; experimentales autorización expresa; auditoría versión histórica. Tag y commit verificables, main no es release. Política manual por defecto, notify o patch autorizado; no actualización automática mayor/menor. UPGRADE identifica versiones, cambios, incompatibilidades, impacto, plan, autorización, ejecución, verificación y registro; recuperación proporcional. Clasificar cambios editorial, correctivo, funcional, contractual, estructural, seguridad. No mezclar versiones.
-- ADF-D015.01–.13: política transversal en ../core/RESOURCE_EFFICIENCY.md; modifica D006 P05 (entregas coherentes, no microbloques), D007 (autorización agrupada y autonomía delimitada), D008 (metas empíricas) y D013 (checkpoints y recuperación de interrupciones), sin eliminar controles. Incorporar en principios, metodología, autonomía, aprobaciones, riesgo, selección/evaluación, contexto/handoff, gates/testing/audit, métricas/costes y protocolos init/plan/implement/review/audit/validate/resume/handoff/reevaluate/release. Plantillas futuras AGENTS, DELIVERY, IMPLEMENTATION_PROMPT, HANDOFF, PULL_REQUEST, VALIDATION_REPORT, RESOURCE_EVALUATION, EFFICIENCY_REPORT.
-- ADF-D016: autoridad por tipo de dato; contradicción código/requisitos es desviación, no sustitución automática. INT-01 IDs únicos, 02 referencias válidas, 03 estados coherentes, 04 dependencias, 05 vigencia, 06 evidencia, 07 versiones, 08 alcance, 09 confidencialidad, 10 no duplicación, 11 recuperación, 12 correspondencia estructurada. Severidades: ver disposición complementaria D016. Validar documentos afectados según impacto; integral en release. Ciclo PROPOSED → APPROVED → PERSISTED → VERIFIED → ACTIVE; SUPERSEDED/REVOKED. Consolidar antes de cerrar bloque; automatización determinista progresiva.
+# Registro de decisiones vigente
 
-## Texto histórico D001–D005 (no sustituye disposiciones vigentes)
-ADF-D001 — 2026-12-19: mantener el repositorio público. No publicar credenciales, datos personales ni información confidencial de proyectos. La licencia queda pendiente de decisión.
+La filosofía aprobada el 19 de diciembre de 2026, incorporada en [README](../README.md) en 48c41ee5cfc3a5c0908b5693274534db841c5da1, sustituye reglas anteriores incompatibles. Los IDs anteriores se conservan y el [texto íntegro D001–D022](https://github.com/Andres0203/AI-Development-Framework/blob/48c41ee5cfc3a5c0908b5693274534db841c5da1/decisions/DECISIONS.md) permanece en Git, incluida la ratificación histórica sin certificación de fidelidad textual exhaustiva. Las disposiciones compatibles continúan vigentes, aun si no se repiten aquí. No declarar candidata integrada, estable o validada experimentalmente.
 
-ADF-D002 — 2026-12-19: nombre oficial AI Development Framework (ADF); repositorio AI-Development-Framework; idioma de trabajo español; identificadores técnicos en inglés; documentación pública bilingüe progresivamente; versión objetivo v0.1.0; naturaleza metodológica y operativa. Las traducciones se incorporarán progresivamente para evitar duplicación e inconsistencias.
+## D001–D022
 
-ADF-D003 — 2026-12-19: uso personal prioritario; distribución futura posible; licencia diferida; distribución comercial, contribuciones externas y soporte a terceros fuera del alcance inicial. Se aplaza la documentación bilingüe de D002; se conservan los identificadores técnicos en inglés y la visibilidad pública de D001.
+| ID | Disposición vigente |
+|---|---|
+| ADF-D001 | ADF público; no publicar secretos, datos personales ni confidenciales; licencia pendiente. |
+| ADF-D002 | AI Development Framework; español, identificadores técnicos ingleses, traducción diferida. |
+| ADF-D003 | Aplicaciones exclusivamente personales; acceso futuro de pocas personas solo cuando surja necesidad; comercialización, distribución masiva, comunidad, soporte e instalador universal fuera de alcance por defecto. |
+| ADF-D004 | Evaluar recursos por tarea según capacidad, adecuación, calidad, coste, seguridad, integración, mantenimiento y restricciones; evidencia y alternativas relevantes; experimentar ante incertidumbre material. Sin proveedor obligatorio. |
+| ADF-D005 | Producto funcional, estable, verificable, mantenible, seguro y con buena UX; ciclo iterativo adaptable. Sin APIs IA ni servicios de pago obligatorios, sin gestión multiproyecto central. Objetivos históricos compatibles OBJ-01–11; distribución OBJ-12 no es objetivo activo. |
+| ADF-D006 | P01–P30 en [principios](../core/PRINCIPLES.md); incremental por cortes verticales no microentregas. |
+| ADF-D007 | [Gobernanza](../governance/GOVERNANCE.md): autoridad humana, riesgo, escalamiento, estados y calidad aplicable; nueva autonomía A0–A3 sustituye A0–A4, sin taxonomía C0–C4 paralela obligatoria. G0–G8 comprobaciones agrupables, no aprobaciones independientes. |
+| ADF-D008 | Medir funcionalidades usables, estabilidad, integridad, UX, rendimiento, defectos, tiempo, cuota, retrabajo e intervenciones. Preservar controles críticos KPI01–05,11–12 según aplicabilidad; KPI06–10,13 sin metas de eficiencia hasta línea base; métricas administrativas secundarias. |
+| ADF-D009 | Fuentes canónicas Markdown/Git, YAML/JSON/esquemas/CI solo por necesidad; Lite/Standard, contrato mínimo en [INIT](../bootstrap/INIT.md); no separación rígida ni archivos vacíos. |
+| ADF-D009.1–.4 | Repositorios independientes; Bootstrap integrado en INIT; Dashboard/Resource Registry separados y bajo demanda; versión explícita por proyecto, propuestas de mejora ADF separadas. |
+| ADF-D010 | INIT, ADOPT, RESUME, PLAN, IMPLEMENT, REVIEW, AUDIT, VALIDATE, HANDOFF, RELEASE, REEVALUATE, STATUS, UPGRADE; contrato en [entrada](../ENTRYPOINT.md), profundidad adaptable sin archivo obligatorio por operación. |
+| ADF-D011 | /adf semántico y enrutamiento contextual, no comando nativo garantizado. |
+| ADF-D012 | Acceso por repositorio, AGENTS o copia verificable; configuración opcional diferida; sin permisos automáticos ni dependencia de memoria. MCP sin compromiso. |
+| ADF-D013 | CTX-0–3 progresivo; RESUME/HANDOFF verificables, sin reabrir cierres ni transferir secretos. |
+| ADF-D014 | SemVer, incompatibilidad 0.x explícita, versiones framework/producto/esquema independientes; estable publicada para nuevos, adoptada para existentes, candidata con autorización y referencia persistente; main no es release; manual por defecto, notify o patch autorizado, sin actualización automática mayor/menor. Verificar migración y recuperación. |
+| ADF-D015.01–.13 | [Eficiencia](../core/RESOURCE_EFFICIENCY.md): planificación precisa, entregas, prompts, autonomía, contexto, recursos, V1–V3, Git, auditoría, continuidad, métricas, calidad e integración transversal. Eliminar repetición administrativa, preservar controles necesarios. |
+| ADF-D016 | Autoridad por dato, integridad, severidades (abajo); verificar impacto, integral al publicar. Automatización por necesidad. |
+| ADF-D017.01–.10 | GitHub canónico ADF/Git de proyectos; INIT integra descubrimiento, viabilidad, recursos, setup; checkpoint recuperable no redundante; contrato por perfil; riesgo/controles aplicables; confidencialidad; taxonomías internas; candidatas persistentes; preservar decisiones compatibles. |
+| ADF-D018 | ChatGPT preferente dirección, no obligatorio; experimentos preliminares y bundle no oficial; validaciones pendientes en [ROADMAP](../ROADMAP.md), comparación/transferencia entre proveedores diferidas. |
+| ADF-D019.01–.08 | Dirección integral, visión y roadmap temprano, conversaciones proporcionales, planificación suficiente e implementación agrupada, comunicación adaptada, administración interna, indicadores reales. |
+| ADF-D020.01–.09 | Descubrimiento adaptativo sin repetición, distinguir hipótesis/propuestas/requisitos, evaluar beneficio y complejidad, PL0–3 como detalle, roadmap adaptable, B00–B12 agrupables, aprobaciones por unidades completas, evitar redundancia. |
+| ADF-D021.01–.10 | Separar ADF/proyecto/checkpoint; ADF solo lectura desde proyectos; autorización acumulativa; ejecución real; recuperación mínima; checkpoints y transiciones útiles; gestionar interrupciones y permisos; distinguir persistencia/verificación/aceptación; justificar administración. |
+| ADF-D022 | VAL-02/EXP-02 diferida hasta estabilidad; INIT explícito, recuperación, independencia y versión permanecen pendientes según ROADMAP. |
 
-ADF-D004 — 2026-12-19: al iniciar cada proyecto se evaluarán herramientas, tecnologías y agentes por tarea, sin imponer proveedores ni repetir automáticamente selecciones anteriores. Se considerarán capacidades verificadas, adecuación al problema, coste, seguridad, integración, mantenibilidad y restricciones del proyecto. Se documentarán alternativas, evidencias, limitaciones y justificación; cuando exista incertidumbre material se propondrán pruebas comparativas antes de seleccionar. El procedimiento detallado queda pendiente de definición.
+D016: política de versión adoptada; excepciones registradas; decisiones/requisitos/arquitectura vigentes como especificación; código de revisión como implementación; estado persistido como operación; pruebas verificables como resultado; chat auxiliar. Contradicción código/requisito es desviación, no cambio automático. INT-01 IDs únicos; 02 referencias; 03 estados coherentes; 04 dependencias; 05 vigencia; 06 evidencia; 07 versiones; 08 alcance; 09 confidencialidad; 10 no duplicación; 11 recuperación; 12 correspondencia estructurada si aplica. Severidades en gobernanza. Estados de decisión PROPOSED, APPROVED, PERSISTED, VERIFIED, ACTIVE, SUPERSEDED, REVOKED, distintos de estado operativo; no exigir registro de cada transición rutinaria.
 
-ADF-D005 — 2026-12-19: propósito y alcance aprobados. ADF es un sistema organizativo de ingeniería de software asistida por IA para transformar ideas en productos funcionales, verificables, seguros y mantenibles bajo dirección humana.
+## D023–D029 — consolidación compatible del checkpoint DEL-004
 
-Objetivos: OBJ-01 calidad; OBJ-02 continuidad; OBJ-03 reducción de errores, regresiones y retrabajo; OBJ-04 trazabilidad (críticos); OBJ-05 selección de recursos; OBJ-06 eficiencia económica y computacional; OBJ-07 automatización; OBJ-08 gestión simultánea; OBJ-09 independencia de proveedores; OBJ-10 mejora basada en evidencias; OBJ-11 aprendizaje profesional (altos); OBJ-12 eventual distribución (futuro).
+Origen: checkpoint aprobado RECOVERED_CONSOLIDATED, fidelidad textual histórica no certificada. Se condensan los 62 identificadores y propósitos compatibles, integrándolos en políticas existentes. No se certifica literalidad ni ejecución de pruebas/paquetes anteriores. Referencias: [entrada](../ENTRYPOINT.md), [dirección](../core/PROJECT_DIRECTION.md), [gobernanza](../governance/GOVERNANCE.md), [eficiencia](../core/RESOURCE_EFFICIENCY.md).
 
-Ciclo de vida adaptable, iterativo y no necesariamente secuencial: 00 iniciación, 01 descubrimiento, 02 viabilidad, 03 selección de recursos, 04 requisitos, 05 arquitectura, 06 UX/UI, 07 planificación, 08 implementación, 09 verificación, 10 validación real, 11 despliegue, 12 operación, 13 evolución, 14 retirada. No confundir estas fases con los módulos de desarrollo de ADF.
+### ADF-D023
+- D023.01 contrato común de operaciones.
+- D023.02 agrupar operaciones por finalidad, no cinco bloques obligatorios.
+- D023.03 reutilizar políticas sin duplicar.
+- D023.04 administración delegada, interacción material.
+- D023.05 planificación precisa e implementación agrupada.
+- D023.06 consolidación candidata sin declarar validaciones o publicación.
 
-Subsistemas conceptuales: Core (metodología), Governance (decisiones y riesgos), Intelligence (recursos y agentes), Knowledge (contexto y trazabilidad), Quality (pruebas y seguridad), Automation (integraciones y CLI), Analytics (métricas y mejora).
+### ADF-D024
+- D024.01 enrutamiento por intención/contexto.
+- D024.02 identidad, revisión, objetivo, alcance, permisos, dependencias, restricciones y resultados/evidencia aplicables.
+- D024.03 recuperar, comprobar, ejecutar, verificar, persistir, informar.
+- D024.04 autorización acumulativa dentro de límites.
+- D024.05 corregir incidencias rutinarias, usar alternativas autorizadas y escalar bloqueos materiales.
+- D024.06 encadenar implementación, revisión, correcciones, validación y estado sin nueva aprobación redundante.
+- D024.07 comunicar resultado, evidencia, límites y siguiente acción.
 
-Modalidades manual, asistida y automatizada; requisitos, selección y auditoría solo parcialmente automatizables; aprobación crítica reservada a humanos. La primera versión debe funcionar sin APIs de IA ni servicios adicionales de pago.
+### ADF-D025
+- D025.01 PL0–PL3 como niveles adaptables.
+- D025.02 distinguir propuesta, aprobación, preparación y ejecución.
+- D025.03 PLAN recupera requisitos, delimita entrega, criterios, riesgo/dependencias, recursos y autorización.
+- D025.04 tarea delegada frente a entrega verificable; división justificada.
+- D025.05 recursos seleccionados dinámicamente por adecuación, coste y riesgo.
+- D025.06 IMPLEMENT sobre revisión y alcance, prueba, corrige, persiste y verifica.
+- D025.07 instrucciones con objetivo, alcance, revisión, restricciones y aceptación/pruebas.
+- D025.08 rama/PR coherente; commits relacionados; excepciones justificadas.
+- D025.09 continuidad verificable ante interrupción.
 
-Gestión multiproyecto: identificación, repositorio, fase, bloque, última decisión, agentes, bloqueos, próxima acción, versión ADF y estado de calidad. Inicialmente mediante documentación estructurada y GitHub; consolidación automática futura.
+### ADF-D026
+- D026.01 distinguir verificación técnica, revisión, auditoría independiente, validación y aceptación.
+- D026.02 V1–V3 según impacto.
+- D026.03 REVIEW: revisión exacta, diferencias, requisitos, hallazgos, evidencia.
+- D026.04 AUDIT: independencia, revisión, alcance, evidencia.
+- D026.05 independencia proporcional; cambios significativos de alto riesgo, críticos y exigidos; Standard en hitos significativos.
+- D026.06 severidades INFO/WARNING/ERROR/CRITICAL.
+- D026.07 VALIDATE criterios, entorno, resultados reales y pendientes.
+- D026.08 corrección, regresión pertinente y control de alcance.
+- D026.09 reutilizar evidencia vigente, repetir por impacto.
+- D026.10 no declarar preparada entrega con ERROR/CRITICAL o evidencia obligatoria pendiente.
 
-Límites: no imponer lenguajes, arquitectura, proveedores ni procedimientos indiscriminados; no sustituir pruebas reales por afirmaciones; no omitir controles críticos; no publicar secretos o datos confidenciales; no generar documentación inútil ni complejidad injustificada; no modificar decisiones aprobadas automáticamente ni depender exclusivamente de chats.
+### ADF-D027
+- D027.01 fuentes canónicas por dato, chat auxiliar.
+- D027.02 conversaciones adaptables.
+- D027.03 CTX0–3 progresivo.
+- D027.04 STATUS comprueba revisión, estado, evidencia, bloqueo y acción.
+- D027.05 RESUME versión, revisión, contexto y autorización; continuar.
+- D027.06 HANDOFF suficiente, verificable, sin reabrir decisiones.
+- D027.07 checkpoint solo ante información material no recuperable.
+- D027.08 interrupción, cuota, herramientas y alternativas.
+- D027.09 dirección conserva visión/dependencias; módulos alcance delegado.
+- D027.10 coherencia estado/revisión, decisión/autorización, requisito/implementación y evidencia.
 
-Objetivos de versión provisionales: v0.1.0 fundación y gobernanza; v0.2.0 plantillas y selección; v0.3.0 contexto y continuidad; v0.4.0 controles automatizados; v0.5.0 CLI y gestión centralizada; v0.6.0 métricas históricas; v0.7.0 coordinación semiautónoma; v1.0.0 estabilidad validada en proyectos reales. Sujetos a viabilidad y dependencias.
+### ADF-D028
+- D028.01 ADOPT estado real, perfil, brechas y adaptación autorizada.
+- D028.02 preservar historial válido, distinguir requisitos inferidos, no reiniciar.
+- D028.03 REEVALUATE evidencia, alternativas, impacto y autorización.
+- D028.04 beneficio neto, coste, riesgo, reversibilidad.
+- D028.05 UPGRADE versiones, compatibilidad, impacto, autorización, ejecución, verificación, registro.
+- D028.06 versiones ADF/producto/esquema independientes.
+- D028.07 RELEASE candidata, dependencias, validación, autorización y recuperación.
+- D028.08 distinguir commit, PR, merge, tag, release, despliegue y activación.
+- D028.09 recuperación proporcional al cambio.
+- D028.10 mejoras ADF como propuestas separadas; upgrade autorizado.
 
-## Disposiciones complementarias y modificaciones vigentes
-Los resúmenes anteriores se leen junto con estas disposiciones y las modificaciones explícitas; el texto histórico no prevalece sobre modificaciones aprobadas.
-- D003 aplaza traducción de D002; compatibilidad externa deseable, no obligatoria; sitio comercial, documentación externa, instalador universal, extensiones públicas, comunidad y monetización fuera del alcance inicial.
-- D004 exige evaluación al iniciar cada proyecto y reevaluación ante cambio material, sin repetir automáticamente selecciones; justificar selección. Matriz ponderada detallada aún no normativa.
-- D005 conserva objetivos, prioridades, fases numeradas, límites y metadatos históricos; D009 añade Bootstrap y separa administración multiproyecto; D010 sustituye roadmap histórico, D014 y D015 refinan versiones.
-- D008: costes IA, infraestructura, herramientas, tiempo humano, retrabajo, mantenimiento y migración; coste por tarea aceptada y proxies declarados cuando no hay tokens. Metas históricas sustituidas por D015: KPI06 ≥80%, 07 ≥30%, 08 ≥25%, 09 ≥50%, 10 ≤5 min, 13 ≤10%. No vigentes hasta línea base.
-- D009: Essential exige README, AGENTS, STATUS, ROADMAP y DECISIONS, integra requisitos, arquitectura, recursos, validación, seguridad y riesgo; Standard separa requisitos, arquitectura, recursos y validación; diseño, seguridad y riesgo según necesidad; Advanced separa seguridad/riesgo y añade contratos y evidencia estructurados. Detectar decisiones omitidas, estados incompatibles, referencias inexistentes, cierres sin evidencia, documentación obsoleta, dependencias incumplidas, cambios arquitectónicos no autorizados y divergencias estructuradas.
-- D010: adaptadores candidatos ChatGPT, Codex, Claude, Claude Code, Gemini, Cursor, Copilot y genérico; verificar capacidades. Operaciones semánticas, no CLI todavía.
-- D011–D012: configuración opcional una vez por entorno: al escribir /adf consultar repositorio y ENTRYPOINT, ejecutar operación según contexto y autorizaciones. /adf <url> posible si entorno lo interpreta; acceso directo por URL o copia local verificable. Sin dependencia de memoria de cuenta ni permisos implícitos.
-- D013: MUST verificar revisión antes de implementar, distinguir propuesta/aprobación/verificación, actualizar estado al terminar bloque autorizado; MUST NOT asumir cumplimiento por afirmación de agente ni repetir cierres sin justificación técnica; SHOULD minimizar contexto. Reutilizar evidencia solo si vigente.
-- D014: MAJOR incompatible, MINOR compatible funcional, PATCH corrección compatible; prerelease rc; proyecto registra nombre, repositorio, versión, entrypoint y política; cambio de agente no implica upgrade. Migración respeta decisiones y evidencia previa salvo justificación documentada.
-- D016: políticas generales: versión ADF adoptada; excepciones: registro del proyecto; decisiones: registro vigente; requisitos: especificación aprobada; arquitectura: documentación vigente; estado: registro operativo; implementación: código en revisión; resultados: evidencia verificable; chat: auxiliar. INFO editorial opcional; WARNING corregible dentro de autonomía; ERROR bloquea cierre; CRITICAL bloquea y escala. Editorial valida documentos afectados; decisión valida ID/referencias/dependencias; requisito valida trazabilidad/aceptación; arquitectura valida requisitos/decisiones/riesgos; cierre entrega valida estado/evidencia/aceptación; módulo valida integridad relacionada; release valida integralmente. v0.1 procedimientos, v0.2 contratos/plantillas, v0.3 estado/contexto estructurado, v0.4 CI, v0.5 CLI.
+### ADF-D029
+- D029.01 fuente única por responsabilidad.
+- D029.02 verificar revisión, archivos y concurrencia, evitar sobrescritura y reevaluar evidencia.
+- D029.03 cambios materiales de alcance mediante PLAN autorizado.
+- D029.04 evidencia vinculada a alcance, revisión, entorno y dependencias; vigente/invalidada/pendiente.
+- D029.05 operaciones especializadas diferidas hasta necesidad.
+- D029.06 requisito → entrega → criterio → prueba → evidencia → aceptación; Markdown suficiente.
+- D029.07 administración consolidada sin archivos, informes ni aprobaciones redundantes.
+- D029.08 sustituir conteo rígido de 26 documentos (12 protocolos y 3 políticas nuevas) por integración en los existentes.
+- D029.09 agrupación, verificaciones pertinentes y revisión integral documental, sin WP independientes obligatorios.
+- D029.10 conservar validaciones DEL-003; consolidación no autoriza merge/release.
 
-## ADF-D017 — Aprobada
-- D017.01: GitHub canónico para ADF; proyectos pueden usar repositorio Git adecuado y verificable (modifica P17).
-- D017.02: DISCOVERY, FEASIBILITY, RESOURCE_SELECTION y PROJECT_SETUP integrados inicialmente en INIT.
-- D017.03: checkpoints recuperables antes del repositorio definitivo.
-- D017.04: contrato documental mínimo por perfil.
-- D017.05: criterios explícitos de riesgo.
-- D017.06: obligatoriedad de controles según riesgo, fase, naturaleza e impacto.
-- D017.07: evaluar confidencialidad antes de investigación externa.
-- D017.08: agentes gestionan taxonomías internamente; usuario interviene cuando aporta valor.
-- D017.09: referencias Git persistentes y verificables para candidatas adoptadas.
-- D017.10: síntesis nunca elimina disposiciones normativas vigentes.
+## Cambios explícitos de la nueva filosofía
 
-## ADF-D018 — Aprobada por PO, 2026-12-19
-Priorizar dirección e inicialización desde ChatGPT para v0.1.0, sin imponer proveedor ni alterar D004. EXP-01 y EXP-01C aportan evidencia preliminar; conservar bundle experimental sin oficializarlo. Mantener EXP-02 en ChatGPT, recuperación dentro de ChatGPT y EXP-05 como controles pendientes obligatorios. Diferir EXP-03 y transferencia entre proveedores EXP-04 a continuidad avanzada (v0.3.0); no declararlos cumplidos. Independencia metodológica permanece vigente; compatibilidad universal no condiciona v0.1.0. Autorizar DEL-003 agrupada: dirección y comunicación, roadmap visible, preguntas no redundantes, distinción propuesta/requisito, alcance, repositorio ADF solo lectura desde proyectos, criterios de salida y checkpoints. Validar correcciones antes de release.
-
-## ADF-D019 — Aprobada por PO, 2026-12-19
-D019.01 dirección integral; .02 visión y roadmap preliminar; .03 conversaciones de dirección/módulo/auditoría proporcionales; .04 planificación detallada e implementación agrupada; .05 comunicación adaptada a actividad; .06 separar experiencia y administración; .07 indicadores reales; .08 proporcionalidad. Política canónica: [dirección](../core/PROJECT_DIRECTION.md).
-## ADF-D020 — Aprobada por PO, 2026-12-19
-D020.01 descubrimiento adaptativo; .02 no preguntas redundantes sin justificación; .03 distinguir necesidades, preferencias, restricciones, hipótesis, propuestas, requisitos y exclusiones; .04 evaluar valor, coste, complejidad, dependencias, riesgo y mantenimiento; .05 PL0–PL3; .06 roadmap adaptable; .07 criterios de salida B00–B12; .08 aprobaciones agrupadas y ejecución autorizada; .09 evitar complejidad administrativa injustificada. Ver [dirección](../core/PROJECT_DIRECTION.md), [INIT](../bootstrap/INIT.md) y [eficiencia](../core/RESOURCE_EFFICIENCY.md).
-## ADF-D021 — Aprobada por PO, 2026-12-19
-D021.01 separar framework/proyecto/checkpoint; .02 ADF solo lectura desde proyectos; .03 autorizaciones por unidades completas; .04 ejecutar operaciones autorizadas; .05 recuperación canónica con contexto mínimo; .06 checkpoints proporcionales; .07 transición entre conversaciones; .08 interrupciones, permisos y bloqueos; .09 distinguir ejecución, persistencia, verificación y aceptación; .10 justificar controles administrativos. Ver [gobernanza](../governance/GOVERNANCE.md), [INIT](../bootstrap/INIT.md), [eficiencia](../core/RESOURCE_EFFICIENCY.md) y [entrada](../ENTRYPOINT.md). D019–D021 persistidas en candidata; aceptación e integración pendientes.
-
-## ADF-D022 — Repriorización aprobada por PO
-Diferir la configuración permanente y la prueba de activación abreviada /adf (VAL-02 / EXP-02) hasta estabilidad del framework. Conservar entrada semántica D011 y activación explícita. Esta modificación sustituye exclusivamente la exigencia temporal de EXP-02 de D018; no elimina INIT, independencia, versión ni recuperación. No declarar VAL-02 cumplida. Continuar consolidación metodológica y operativa sin bloquear planificación posterior por configuración de acceso. No autoriza release ni elimina otras puertas.
+Sustituidos: Essential/Standard/Advanced por Lite/Standard; autonomía A0–A4 por A0–A3; aprobaciones e instancias de control separadas por controles agrupables; fases y subfases rígidas por cortes verticales; artefactos y auditorías indiscriminados por documentación/verificación proporcional; roadmap de crecimiento hipotético por evolución bajo demanda; número fijo de documentos DEL-004 por consolidación. Autorizaciones históricas se interpretan por su alcance textual, no por nueva numeración. No se revocan requisitos críticos, seguridad, integridad, límites de autorización, recuperación ni experimentos pendientes.

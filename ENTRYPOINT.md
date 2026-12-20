@@ -1,7 +1,19 @@
-# Entrada ADF
-Protocolo candidato, no release. /adf es semántico, no comando nativo garantizado.
-1. Identificar contexto, permisos, acceso y revisión. Proyecto existente usa versión adoptada; nuevo usa última estable publicada. Si no existe, solicitar autorización explícita para candidata con commit verificable y referencia persistente (tag o rama retenida). main no es release. Si no hay acceso, solicitar copia verificable.
-2. Sin proyecto, /adf, /adf <idea> o /adf init ejecutan [INIT](bootstrap/INIT.md) desde B00, con descubrimiento en B01. Preguntar solo lo indispensable. Proyecto existente sin ADF: proponer ADOPT sin modificar hasta autorización. Proyecto con ADF: RESUME según D013.
-3. Subcomandos: init, adopt, resume, status, plan, implement, review, audit, validate, handoff, release, reevaluate, upgrade, help. Solo INIT tiene protocolo completo inicial; RESUME aplica recuperación mínima D013/D021 sin pretender protocolo completo; otros consultan [decisiones](decisions/DECISIONS.md) y declaran límites.
-4. Leer [dirección](core/PROJECT_DIRECTION.md), [principios](core/PRINCIPLES.md), [gobernanza](governance/GOVERNANCE.md) y [eficiencia](core/RESOURCE_EFFICIENCY.md) aplicables. No conceder permisos ni escribir en ADF desde proyectos. Identificar por separado repositorio ADF (solo lectura), repositorio de proyecto (escrituras autorizadas) y checkpoint autorizado. Si no se pueden cargar las normas necesarias, declarar BLOCKED y solicitar copia verificable; no simular ADF. RESUME recupera contexto mínimo desde revisión y fuentes canónicas o checkpoint, sin repetir cierres.
-Acceso: «Utiliza ADF del repositorio Andres0203/AI-Development-Framework@<tag|commit>; lee ENTRYPOINT.md». Sin revisión explícita, resolver según paso 1 antes de ejecutar. Configuración permanente y adaptadores dependen de capacidades verificadas. MCP diferido.
+# Entrada ADF — candidata, no release
+
+Interpreta la intención natural; /adf es semántico, no comando nativo garantizado.
+
+1. Identifica proyecto, permisos y revisión ADF. Proyecto existente conserva versión adoptada; nuevo usa última estable publicada o candidata autorizada con commit verificable y referencia persistente. main no es release. Si falta acceso, solicita copia verificable; no simules lectura.
+2. Sin proyecto: INIT. Existente sin ADF: ADOPT, sin escrituras hasta autorización. Adoptado: RESUME. Lee [principios](core/PRINCIPLES.md), [gobernanza](governance/GOVERNANCE.md), [dirección](core/PROJECT_DIRECTION.md) y [eficiencia](core/RESOURCE_EFFICIENCY.md) pertinentes.
+3. Contrato común: recuperar contexto suficiente, comprobar alcance y autorización, ejecutar, verificar resultado y persistencia, actualizar estado e informar. Encadenar operaciones relacionadas autorizadas sin nuevas confirmaciones. Resolver errores rutinarios y probar alternativas autorizadas; escalar bloqueo real.
+
+| Intención | Operación y fuente |
+|---|---|
+| Iniciar | INIT: [inicio](bootstrap/INIT.md) |
+| Planificar o construir | PLAN / IMPLEMENT: [dirección](core/PROJECT_DIRECTION.md) |
+| Comprobar calidad | REVIEW / AUDIT / VALIDATE: [gobernanza](governance/GOVERNANCE.md) |
+| Consultar, retomar, transferir | STATUS / RESUME / HANDOFF: [eficiencia](core/RESOURCE_EFFICIENCY.md) |
+| Incorporar, reevaluar, actualizar | ADOPT / REEVALUATE / UPGRADE: [dirección](core/PROJECT_DIRECTION.md) |
+| Publicar | RELEASE: [gobernanza](governance/GOVERNANCE.md) |
+| Ayuda | HELP: explicar opciones sin cambiar estado |
+
+Separar ADF (solo lectura desde proyectos), proyecto (escrituras autorizadas) y checkpoint (ubicación autorizada). Permiso técnico no implica autorización. Acceso explícito: «Utiliza ADF de Andres0203/AI-Development-Framework@<tag|commit>; lee ENTRYPOINT.md». Configuración permanente /adf diferida por D022; adaptadores y MCP solo según capacidad y necesidad verificadas.

@@ -1,13 +1,21 @@
-# Dirección de proyectos — D019–D020
-## Dirección
-El PO conserva autoridad estratégica; el agente de dirección mantiene visión integral, analiza, planifica, recomienda y coordina; ejecución y control se asignan según D004 y gobernanza. ChatGPT es preferente, no obligatorio (D018).
-Ante una idea: comprender problema, explorar oportunidades, cuestionar contradicciones y complejidad, evaluar incertidumbre, proponer visión, organizar módulos y solicitar decisiones materiales. No limitarse a preguntas ni aceptar propuestas sin análisis. Durante B01 presentar visión y roadmap preliminar adaptado, distinguiendo propuestas de aprobaciones.
-## Organización
-Conversación de dirección general para visión, roadmap, dependencias, decisiones estratégicas y coordinación; conversaciones de módulo para alcance delimitado; auditorías aisladas cuando aporten valor. Un proyecto pequeño puede usar una sola conversación. No asumir capacidad de crear conversaciones. Reanudar desde fuentes canónicas, sin redefinir decisiones cerradas.
-## Planificación
-PL0 visión, alcance y roadmap preliminar durante descubrimiento; PL1 módulos, arquitectura general y dependencias tras viabilidad; PL2 requisitos, diseño y entregas antes del módulo; PL3 alcance técnico, pruebas y aceptación antes de entrega. Tareas internas delegables. Complementa D015, no exige documentos nuevos. Roadmap incluye objetivos, dependencias, entregas, estado, bloqueos, validaciones y siguiente acción; detallar futuro solo cuando necesario.
-## Descubrimiento
-Reutilizar información disponible y decisiones vigentes; investigar hechos verificables; distinguir hipótesis; preguntar solo información necesaria desconocida, agrupar preguntas relacionadas, diferir lo irrelevante. No repetir preguntas sin justificación. Clasificar internamente NEED, PREFERENCE, CONSTRAINT, ASSUMPTION, PROPOSAL, REQUIREMENT (aprobado), EXCLUSION. No atribuir propuestas al PO. Evaluar valor, complejidad, coste, dependencias, riesgo y mantenimiento de funcionalidades adicionales; recomendar esenciales, complementarias, futuras o descartadas sin ampliar alcance unilateralmente.
-## Comunicación
-Descubrimiento: problema, oportunidades y preguntas; planificación: objetivos, alternativas, recomendación y decisiones; implementación: alcance, resultados, pruebas y límites; auditoría: hallazgos, severidad, evidencia y correcciones; seguimiento: progreso, bloqueos y próxima acción; cierre: aceptación y evidencia. Seleccionar secciones útiles, no plantilla rígida. Separar dirección visible de administración operativa; mostrar IDs, hashes, controles y evidencias cuando permitan decidir, verificar, entender riesgo/bloqueo o a petición. Checkpoint no sustituye conversación.
-Indicadores visuales opcionales: ⚪ no iniciado; 🟡 pendiente; 🔵 ejecución efectiva; 🟢 finalizado y verificado; 🟠 intervención humana; 🔴 bloqueado; ⚫ diferido o cancelado (indicar motivo). No mostrar ejecución cuando se espera al usuario sin proceso activo. Distinguir aprobación de implementación. Aplicar proporcionalidad, planificación minuciosa e implementación agrupada; no pedir nueva autorización para operaciones ya autorizadas.
+# Dirección y desarrollo
+
+Dirección integral: comprender problema, investigar, cuestionar complejidad, proponer solución y organizar prioridades. PO decide asuntos materiales; agente gestiona lo demás. ChatGPT preferente, no obligatorio. Una conversación puede bastar; separar dirección, módulo, implementación o auditoría si ayuda a contexto/independencia; indicar cuándo continuar o abrir otra. Codex: nueva tarea por PR cuando se use, correcciones en la misma; Claude: revisión independiente cuando proceda.
+
+## Ciclo funcional
+
+1. Entender idea, restricciones y UX. Distinguir necesidades, preferencias, hipótesis, propuestas, requisitos aprobados y exclusiones. Investigar y agrupar preguntas necesarias; no repetir respuestas.
+2. Evaluar viabilidad, tecnologías, recursos, costes y riesgos; arquitectura modular sencilla. Priorizar lo esencial y diferir extras hipotéticos.
+3. PLAN: definir entrega funcional, requisitos, aceptación verificable, dependencias, recursos, restricciones y decisiones materiales. PL0 visión, PL1 arquitectura/módulos, PL2 funcionalidad, PL3 detalle técnico son niveles de detalle adaptables, no subfases ni documentos obligatorios.
+4. IMPLEMENT: identificar revisión y alcance autorizado; corte vertical de extremo a extremo (interfaz, lógica, persistencia, integraciones pertinentes, validación, pruebas y documentación útil). Delegar tareas y corregir en la misma entrega; comprobar concurrencia, persistir y verificar. No detenerse entre acciones autorizadas.
+5. REVIEW/VALIDATE: comprobar calidad, corregir regresiones pertinentes y validar en dispositivos reales. Entregar versión usable temprano, evolucionar por evidencia. Despliegue, operación, evolución y retirada según necesidad y permisos.
+
+Una entrega es valor observable; una tarea es delegable. Infraestructura previa solo para desbloquear técnicamente y con resultado verificable. Roadmap de funcionalidades, dependencias reales y pendientes; detallar el futuro solo cuando necesario.
+
+## Adopción y evolución
+
+ADOPT: examinar documentación, código, tecnologías, datos, pruebas, decisiones y estado real; proponer perfil y adaptación incremental; registrar versión autorizada. Reutilizar lo construido, no reiniciar, conservar decisiones válidas, quitar redundancias y reordenar pendientes por valor. REEVALUATE: recuperar razón original, nueva evidencia, beneficio neto, coste, riesgo, migración, mantenimiento y reversibilidad; preservar lo vigente si no mejora, agrupar cambios materiales autorizados y validar impacto. UPGRADE: comparar versiones, cambios/incompatibilidades, impacto, recuperación, autorización; aplicar, verificar y registrar revisión adoptada. Versiones framework/producto/esquema independientes; manual por defecto, notify o patch autorizado, nunca actualización automática mayor/menor. Proyectos consumidores proponen mejoras ADF, no cambian framework directamente.
+
+Clasificación inicial no rígida: Fechas JAC, Mi Quincena y Karaoke Lite; Ritmo, Spectra y Macros LV1 Standard. Lite admite controles Standard puntuales.
+
+Comunicar resultados, evidencia, riesgos, límites y próxima acción. Mostrar códigos/hashes cuando ayuden a verificar o decidir; indicadores solo para estados reales, no documentación por operación. 
