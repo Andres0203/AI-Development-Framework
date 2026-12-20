@@ -1,7 +1,7 @@
 # Estado operativo — 2026-12-19
 
 ## Estado vigente
-DEL-003 / PR #2: IN_REVIEW, riesgo medio, A3. D018–D021 persistidas en rama candidata, no integradas. Correcciones H003-01–05 incorporadas en esta revisión; comprobación posterior requerida. Próxima acción única: verificar revisión corregida y preparar T01; T02/T03 después según dependencias y autorización de repositorio. G6 condicional no obligatorio para esta entrega documental de riesgo medio; no se afirma auditoría independiente. G7 operativo y G8 pendientes. No merge ni release autorizados.
+DEL-003 / PR #2: IN_REVIEW, riesgo medio, A3. D018–D021 persistidas en rama candidata, no integradas. Correcciones H003-01–05 incorporadas en esta revisión; comprobación posterior requerida. Verificación estructural de b5b3e1f04148b8627cbf9be16af8d8273a88fa22: 11 documentos, 42 referencias, un anclaje, 12 criterios y 13 salidas INIT comprobados. D022 aprobada: configuración permanente /adf y VAL-02 diferidos hasta estabilidad. T01 explícita, T02 y T03 pendientes. Próxima acción: diseñar alcance de consolidación operativa sin declarar pruebas superadas ni publicar; conservar validaciones pendientes. G6 condicional no obligatorio para esta entrega documental de riesgo medio; no se afirma auditoría independiente. G7 operativo y G8 pendientes. No merge ni release autorizados.
 
 ## Historial (no instrucciones vigentes)
 DEL-001-R3: riesgo medio, A3, PR #1, rama feat/foundation-bootstrap. Estado CLOSED. D001–D017 aprobadas; aceptación formal aprobada.
