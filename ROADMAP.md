@@ -1,5 +1,5 @@
 # Roadmap
-Roadmap vigente según D010, refinado por D011–D015 y D017–D021; sustituye objetivos de versión históricos de D005.
+Roadmap vigente según D010, refinado por D011–D015 y D017–D022; sustituye objetivos de versión históricos de D005.
 - v0.1.0: núcleo, gobernanza, eficiencia, Bootstrap integrado en INIT (D017), entrada semántica y autodescubrimiento, versión verificable.
 - v0.2.0: protocolos operativos, subcomandos, plantillas, upgrade.
 - v0.3.0: continuidad avanzada y adaptadores.
@@ -39,7 +39,7 @@ Riesgo medio; autonomía A3. Responsable de aceptación: Product Owner.
 | G8 | M: aceptación humana | PO | G8 aprobada explícitamente por PO; integración autorizada |
 
 ## Repriorización D018
-DEL-002: evidencia preliminar de URL, RAW y bundle; comparación y transferencia entre proveedores diferidas a v0.3.0. DEL-003: consolidación de dirección y comunicación, alcance, B00, recuperación y eficiencia. Antes de RELEASE-001: validar INIT en ChatGPT, EXP-02, recuperación sin conversación original dentro de ChatGPT y EXP-05; no declarar compatibilidad universal. Bundle oficial diferido; prototipo conservado en rama experimental.
+DEL-002: evidencia preliminar de URL, RAW y bundle; comparación y transferencia entre proveedores diferidas a v0.3.0. DEL-003: consolidación de dirección y comunicación, alcance, B00, recuperación y eficiencia. Antes de RELEASE-001: validar INIT en ChatGPT mediante solicitud explícita, recuperación sin conversación original dentro de ChatGPT y EXP-05; no declarar compatibilidad universal. Bundle oficial diferido; prototipo conservado en rama experimental.
 
 ## DEL-003 — Criterios aprobados
 Riesgo medio, A3, una entrega y PR.
@@ -57,7 +57,7 @@ Riesgo medio, A3, una entrega y PR.
 | AC-003-10 | Independencia y selección adaptativa | D004, D018 y T02 |
 | AC-003-11 | Evitar administración redundante | Revisión de impacto y T01 |
 | AC-003-12 | Pruebas pendientes y diferidas explícitas | Roadmap y STATUS |
-Validación previa a release: VAL-01 INIT ChatGPT; VAL-02 /adf configurado; VAL-03 recuperación nueva conversación; VAL-04 independencia repositorios; VAL-05 versión; VAL-06 dirección/comunicación. Comparación y transferencia entre proveedores diferidas.
+Validación previa a release: VAL-01 INIT ChatGPT; VAL-02 /adf configurado (diferido por D022); VAL-03 recuperación nueva conversación; VAL-04 independencia repositorios; VAL-05 versión; VAL-06 dirección/comunicación. Comparación y transferencia entre proveedores diferidas.
 | Puerta | Aplicabilidad y criterio | Responsable | Estado |
 |---|---|---|---|
 | G0 | M alcance DEL-003 | PO | aprobado |
@@ -67,8 +67,11 @@ Validación previa a release: VAL-01 INIT ChatGPT; VAL-02 /adf configurado; VAL-
 | G4 | M diez documentos | Implementador | verificar PR |
 | G5 | M integridad y referencias | Implementador | pendiente |
 | G6 | C: no obligatoria para DEL-003, riesgo medio documental, sin código ni cambios de permisos reales; no se elimina revisión independiente exigida en otras entregas | Lead | justificación registrada; revisión interna no equivale a auditoría independiente |
-| G7 | M validación documental y operativa aplicable | Lead | documental: revisión y correcciones; operativa: T01–T03 pendientes; no cerrar hasta evidencia |
+| G7 | M validación documental y operativa aplicable | Lead | documental: revisión y correcciones; operativa: T01–T03 pendientes, VAL-02 diferido por D022; no cerrar hasta evidencia |
 | G8 | M aceptación | PO | pendiente |
 
 ### Validación agrupada
-T01: INIT desde ChatGPT con /adf configurado, dirección y alcance (VAL-01,02,06). T02: repositorio ficticio independiente, referencia candidata persistente, verificar ADF sin escrituras desde proyecto (VAL-04,05). T03: nueva conversación sin original, recuperar decisiones, estado y siguiente acción autorizada (VAL-03). Sin implementación del producto. Registrar intervenciones, redundancias, evidencia, límites y resultados; no declarar éxito anticipado. G8 y release pendientes.
+T01: INIT desde ChatGPT mediante solicitud explícita, dirección y alcance (VAL-01,06). VAL-02 / EXP-02 diferido hasta estabilidad por D022; no cumplido. T02: repositorio ficticio independiente, referencia candidata persistente, verificar ADF sin escrituras desde proyecto (VAL-04,05). T03: nueva conversación sin original, recuperar decisiones, estado y siguiente acción autorizada (VAL-03). Sin implementación del producto. Registrar intervenciones, redundancias, evidencia, límites y resultados; no declarar éxito anticipado. G8 y release pendientes.
+
+## Próxima consolidación operativa
+Preparar diseño de protocolos PLAN, IMPLEMENT, REVIEW, AUDIT, VALIDATE, HANDOFF, RESUME, STATUS, RELEASE, REEVALUATE, ADOPT y UPGRADE según D010 y alcance de v0.2.0. No implementar ni ampliar versión sin aprobación de alcance. Priorizar contratos comunes, continuidad y controles existentes; evitar duplicar INIT o gobernanza. La planificación puede avanzar mientras se obtienen evidencias de v0.1.0; publicación sigue sujeta a puertas aplicables.
