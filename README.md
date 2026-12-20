@@ -1,19 +1,15 @@
 # AI Development Framework (ADF)
 
-Marco de ingeniería de software asistida por IA, independiente de proveedores, lenguajes y plataformas. Fundación candidata a v0.1.0; aún no publicada.
+Desarrollar aplicaciones personales de calidad profesional mediante el proceso más sencillo que permita alcanzar estabilidad, fiabilidad, seguridad, mantenibilidad y experiencia de usuario. No confundir calidad profesional con complejidad empresarial.
 
-## Acceso
-Utiliza ADF del repositorio Andres0203/AI-Development-Framework@<tag|commit> y lee [ENTRYPOINT.md](ENTRYPOINT.md). /adf requiere interpretación o configuración compatible; no es un comando universal nativo.
+## Perfiles
+- Lite: planificación esencial, arquitectura modular sencilla, documentación mínima, funcionalidades completas, pruebas relevantes y validación real.
+- Standard: para procesamiento especializado, datos sensibles, integraciones o fiabilidad exigente; añade contratos necesarios, pruebas de integración y casos críticos, auditoría independiente en hitos justificados.
+Ambos tienen igual objetivo de calidad. Lite puede aplicar controles Standard a una función crítica. No hay otros perfiles.
 
-## Documentación
-- [Decisiones](decisions/DECISIONS.md)
-- [Dirección de proyectos](core/PROJECT_DIRECTION.md)
-- [Principios](core/PRINCIPLES.md)
-- [Eficiencia](core/RESOURCE_EFFICIENCY.md)
-- [Gobernanza](governance/GOVERNANCE.md)
-- [Inicialización](bootstrap/INIT.md)
-- [Instrucciones para agentes](AGENTS.md)
-- [Roadmap](ROADMAP.md)
-- [Estado](STATUS.md)
+## Método
+Comprender la idea, investigar viabilidad, definir alcance y arquitectura, organizar entregas y desarrollar cortes verticales: interfaz, lógica, persistencia, integraciones, pruebas y documentación pertinente. Entregar resultados utilizables temprano; resolver infraestructura previa solo cuando sea indispensable. Validar en dispositivos reales y evolucionar según evidencia.
+Antes de añadir complejidad preguntar si satisface una necesidad actual, evita un fallo probable relevante o sería significativamente más costosa después. Si ninguna aplica, posponer. No asumir escalabilidad masiva, multiusuario, microservicios ni infraestructura empresarial.
 
-Si no se indica revisión, resolverla según ENTRYPOINT antes de ejecutar. Cada proyecto es independiente y adopta una versión explícita. Licencia pendiente; no publicar secretos ni datos confidenciales. MCP diferido a futuro lejano.
+## Uso
+Lee [ENTRYPOINT.md](ENTRYPOINT.md) y [AGENTS.md](AGENTS.md) en la revisión adoptada. Cada proyecto conserva su repositorio independiente. La nueva filosofía aprobada el 19 de diciembre de 2026 sustituye las reglas anteriores incompatibles; esta rama es candidata, no release.
