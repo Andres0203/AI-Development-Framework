@@ -14,6 +14,8 @@ El Product Owner (PO) mantiene autoridad sobre objetivos, decisiones materiales 
 
 Mismo objetivo de calidad profesional; Lite puede aplicar controles Standard a una función crítica. Standard no significa empresarial. Clasificar riesgo por mayor impacto plausible: bajo local reversible; medio persistencia/integración recuperable; alto datos sensibles, pérdida material o recuperación difícil; crítico daño físico, pérdida irreversible grave o seguridad crítica. Considerar incertidumbre, exposición y reversibilidad. Aplicar controles críticos en cualquier perfil.
 
+Relación riesgo-perfil: bajo o medio, Lite salvo que se cumpla un criterio de Standard; alto o crítico, Standard. Datos sensibles: salud, financieros, credenciales, biométricos o personales de terceros. Excepción: si solo se guardan en el dispositivo, sin transmisión externa ni conexión con cuentas, puede usarse Lite justificándolo y aplicando controles Standard a su almacenamiento, copia y recuperación. La excepción cambia el perfil, no el riesgo ni las auditorías que este exige.
+
 ## Autonomía aprobada
 
 | Nivel | Regla |
@@ -21,9 +23,9 @@ Mismo objetivo de calidad profesional; Lite puede aplicar controles Standard a u
 | A0 | Decisión operativa rutinaria: ejecutar sin preguntar. |
 | A1 | Técnica reversible de bajo riesgo: resolver, ejecutar e informar. |
 | A2 | Funcional/arquitectónica significativa: agrupar y solicitar aprobación conjunta. |
-| A3 | Crítica, irreversible, destructiva, seguridad, coste adicional o fuera de alcance: aprobación explícita. |
+| A3 | Crítica, irreversible, destructiva, reducción o cambio de controles de seguridad, coste adicional o fuera de alcance: aprobación explícita. |
 
-Sustituye escala histórica A0–A4; interpretar autorizaciones previas por alcance textual original. Autorización de unidad completa habilita documentación, commits, pruebas, correcciones y comprobación derivadas. No ampliar alcance, permisos o costes unilateralmente; no confundir aprobación de entrega con permiso de merge/release. Escalar riesgo material, conflicto no resoluble, permiso o evidencia indispensable ausente. No volver a pedir autorización de operaciones ya aprobadas.
+Corregir un fallo de seguridad sin reducir ni cambiar controles se clasifica como cualquier corrección (A0–A2). Sustituye escala histórica A0–A4: allí A3 significaba implementación supervisada; aquí, aprobación explícita. Interpretar autorizaciones previas por alcance textual original. Autorización de unidad completa habilita documentación, commits, pruebas, correcciones y comprobación derivadas. No ampliar alcance, permisos o costes unilateralmente; no confundir aprobación de entrega con permiso de merge/release. Escalar riesgo material, conflicto no resoluble, permiso o evidencia indispensable ausente. No volver a pedir autorización de operaciones ya aprobadas.
 
 ## Seguridad, calidad y aceptación
 
@@ -33,7 +35,7 @@ Proteger credenciales/claves, datos personales/financieros/de salud, integridad,
 - AUDIT: independencia real cuando aporte valor, en hitos significativos de Standard, cambios significativos de alto riesgo, entregas críticas y cuando una política/autorización vigente la exija. Registrar revisión, alcance, revisor, hallazgos y límites. Autoevaluación/CI no equivalen a auditoría independiente.
 - VALIDATE: comprobar criterios y entorno objetivo; lógica crítica, persistencia, flujos principales, pruebas de integración y límites con impacto, regresión y seguridad aplicables; validar en dispositivos reales. Registrar resultado satisfactorio, fallo, pendiente o no aplicable con motivo; no inventar evidencia.
 - INFO opcional; WARNING corregir o justificar riesgo residual; ERROR bloquea cierre; CRITICAL bloquea y escala. Corregir y repetir verificaciones afectadas. Reutilizar evidencia solo mientras revisión, componentes, alcance, dependencias y entorno sean aplicables.
-- G0–G8 como comprobaciones agrupables: alcance, criterios, viabilidad/riesgo, diseño aplicable, implementación, verificación, independencia si aplica, validación, aceptación. No nueve aprobaciones ni matriz obligatoria por entrega. No cerrar con evidencia obligatoria ausente o ERROR/CRITICAL. Aceptación humana cuando impacto/alcance la requiera; cierre rutinario delegado.
+- G0–G8 como comprobaciones agrupables: alcance, criterios, viabilidad/riesgo, diseño aplicable, implementación, verificación, independencia si aplica, validación, aceptación. No nueve aprobaciones ni matriz obligatoria por entrega. Mínimo obligatorio en ambos perfiles: alcance y criterios (G0–G1), viabilidad y riesgo (G2), implementación y verificación (G4–G5), validación (G7) y cierre (G8). G3 si se introduce o modifica diseño relevante; G6 en los casos de AUDIT. Standard añade las pruebas de su perfil. Registrar en ROADMAP, junto a cada entrega, riesgo, criterios, resultado y evidencia; basta una línea cuando sea suficiente. No aplicable requiere motivo. No cerrar con evidencia obligatoria ausente o ERROR/CRITICAL. Aceptación humana cuando impacto/alcance la requiera; cierre rutinario delegado.
 
 Distinguir propuesta, aprobación, ejecución, persistencia, verificación, aceptación y cierre. Usar estados existentes cuando ayuden a recuperar trabajo: PROPOSED, APPROVED, READY, IN_PROGRESS, BLOCKED, IN_REVIEW, CHANGES_REQUIRED, VERIFIED, ACCEPTED, CLOSED, DEFERRED, CANCELLED, SUPERSEDED. No crear estados paralelos; [integridad](../decisions/DECISIONS.md).
 

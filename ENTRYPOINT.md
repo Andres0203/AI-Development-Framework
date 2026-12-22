@@ -2,7 +2,7 @@
 
 Interpreta la intención natural; /adf es semántico, no comando nativo garantizado.
 
-1. Identifica proyecto, permisos y revisión ADF. Proyecto existente conserva versión adoptada; nuevo usa última estable publicada o candidata autorizada con commit verificable y referencia persistente. main no es release. Si falta acceso, solicita copia verificable; no simules lectura.
+1. Identifica proyecto, permisos y revisión ADF. Proyecto existente conserva versión adoptada, registrada en su AGENTS; nuevo usa última estable publicada o candidata autorizada con commit verificable y referencia persistente. main no es release. Si falta acceso, solicita copia verificable; no simules lectura.
 2. Sin proyecto: INIT. Existente sin ADF: ADOPT, sin escrituras hasta autorización. Adoptado: RESUME. Lee [principios](core/PRINCIPLES.md), [gobernanza](governance/GOVERNANCE.md), [dirección](core/PROJECT_DIRECTION.md) y [eficiencia](core/RESOURCE_EFFICIENCY.md) pertinentes.
 3. Contrato común: recuperar contexto suficiente, comprobar alcance y autorización, ejecutar, verificar resultado y persistencia, actualizar estado e informar. Encadenar operaciones relacionadas autorizadas sin nuevas confirmaciones. Resolver errores rutinarios y probar alternativas autorizadas; escalar bloqueo real.
 

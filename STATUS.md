@@ -1,8 +1,10 @@
-# Estado operativo — 2026-12-19
+# Estado operativo — 2026-12-22
 
 DEL-004: actualización documental autorizada en feat/del-004-operational-protocols, base 48c41ee5cfc3a5c0908b5693274534db841c5da1 (README aprobado), descendiente de ff0c6f2de1604c75ccbccb43cf0e1d4d34bfd420 (DEL-003). Se integra la nueva filosofía en los documentos existentes; decisiones compatibles y cambios en [DECISIONS](decisions/DECISIONS.md). No implica aceptación experimental, auditoría independiente, integración o publicación. Evidencia de persistencia: commit de esta actualización y comprobación posterior en GitHub.
 
-Pendientes: [ROADMAP](ROADMAP.md), VAL-01, VAL-03–06 y VAL-02 diferida. DEL-003 PR #2 permanece independiente, previamente IN_REVIEW; no merge/release autorizados. La autorización actual cubre actualización y verificación documental, no otras ramas.
+Revisión general de 5a8ab21 (2026-12-22): CHANGES_REQUIRED. Correcciones F-01–F-09 incorporadas en la rama claude/project-thread-x8u4ju, IN_REVIEW; registro en [ROADMAP](ROADMAP.md). Próxima acción: revisión del PO y, después, validaciones sobre el commit final de la PR.
+
+Pendientes: [ROADMAP](ROADMAP.md), VAL-01, VAL-03–06 y VAL-02 diferida. DEL-004 absorbe DEL-003: contiene todos sus commits, por lo que integrarla integra ambas. El cierre de PR #2 corresponde al PO. No merge/release autorizados.
 
 ## Historial (no reglas vigentes)
 
