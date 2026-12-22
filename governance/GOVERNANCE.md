@@ -6,7 +6,7 @@ El Product Owner (PO) mantiene autoridad sobre objetivos, decisiones materiales 
 
 | | Lite | Standard |
 |---|---|---|
-| Aplicación | Personal de complejidad baja/moderada | Procesamiento especializado, datos sensibles, integraciones o fiabilidad exigente |
+| Aplicación | Complejidad baja/moderada | Procesamiento especializado, datos sensibles, integraciones de las que depende la función principal o fiabilidad exigente, incluido el uso en vivo |
 | Plan y diseño | Esencial y modular sencillo | Estructurado, contratos solo cuando necesarios |
 | Pruebas | Lógica relevante, datos y flujos principales, validación real | Además integración, casos límite relevantes e independencia en hitos significativos |
 | Documentación | Mínima suficiente | Técnica selectiva |
@@ -14,7 +14,7 @@ El Product Owner (PO) mantiene autoridad sobre objetivos, decisiones materiales 
 
 Mismo objetivo de calidad profesional; Lite puede aplicar controles Standard a una función crítica. Standard no significa empresarial. Clasificar riesgo por mayor impacto plausible: bajo local reversible; medio persistencia/integración recuperable; alto datos sensibles, pérdida material o recuperación difícil; crítico daño físico, pérdida irreversible grave o seguridad crítica. Considerar incertidumbre, exposición y reversibilidad. Aplicar controles críticos en cualquier perfil.
 
-Relación riesgo-perfil: bajo o medio, Lite salvo que se cumpla un criterio de Standard; alto o crítico, Standard. Datos sensibles: salud, financieros, credenciales, biométricos o personales de terceros. Excepción: si solo se guardan en el dispositivo, sin transmisión externa ni conexión con cuentas, puede usarse Lite justificándolo y aplicando controles Standard a su almacenamiento, copia y recuperación. La excepción cambia el perfil, no el riesgo ni las auditorías que este exige.
+El uso personal no determina el perfil: ambos son para aplicaciones personales. Relación riesgo-perfil: bajo o medio, Lite salvo que se cumpla un criterio de Standard; alto o crítico, Standard. Datos sensibles: salud, financieros, credenciales, biométricos o personales de terceros. Excepción: si solo se guardan en el dispositivo, sin transmisión externa ni conexión con cuentas, puede usarse Lite justificándolo y aplicando controles Standard a su almacenamiento, copia y recuperación. La excepción cambia el perfil, no el riesgo ni las auditorías que este exige.
 
 ## Autonomía aprobada
 

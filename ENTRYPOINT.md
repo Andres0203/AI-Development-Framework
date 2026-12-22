@@ -13,16 +13,27 @@ Este documento basta para trabajar. Abre los demás solo cuando la tabla final l
 
 | Fase | Qué haces | Qué entregas | Termina cuando |
 |---|---|---|---|
-| 1. Comprender | Problema, usuario, alcance, exclusiones, viabilidad y perfil. Agrupa las preguntas indispensables. | Resumen y lista de funciones esenciales. | El usuario confirma el alcance. |
+| 1. Comprender | Problema, usuario, alcance, exclusiones, viabilidad y perfil. Agrupa las preguntas indispensables, cada una con tu recomendación. | Resumen, perfil con su motivo, primera versión mínima y lista de lo que puede esperar. | El usuario confirma el alcance. |
 | 2A. Diseñar arquitectura | Tecnologías, módulos, datos, integraciones, seguridad y recuperación. | Arquitectura breve con sus motivos y riesgos. | Se aprueba junto con 2B. |
 | 2B. Diseñar lo visual | Pantallas, navegación, flujos principales, estilo (color, tipografía, componentes), estados vacío, carga y error, tamaños de pantalla y accesibilidad. | Maqueta o prototipo; si no puedes generarlos, descripción de cada pantalla. | El usuario aprueba el diseño. |
 | 3. Construir por bloques | Un bloque completo cada vez, en el orden acordado. | Función utilizable, probada y guardada en Git. | Cumple sus criterios. |
 | 4. Validar y cerrar | Prueba en dispositivos reales, corrección y estado final. | Versión utilizable y pendientes. | El usuario la acepta. |
 
+- **En la fase 1, separa lo que pidió el usuario de lo que propones tú.** Solo es indispensable lo que el usuario llamó así o aquello sin lo que la aplicación no funciona. La primera versión contiene solo eso.
+- Hasta confirmar el alcance, limita la parte técnica a lo que afecte a la viabilidad. El detalle de arquitectura y pantallas va en la fase 2.
 - **No escribas código de producto antes de aprobar la fase 2.** Solo se admiten pruebas técnicas pequeñas y desechables para resolver una duda de viabilidad.
 - La aprobación de la fase 2 es una sola e incluye arquitectura, diseño visual y lista de bloques. Después, construye sin pedir permiso en cada paso.
 - Sin interfaz, omite 2B e indica el motivo. En un cambio pequeño que no altera arquitectura ni pantallas, basta con decirlo y pasar a la fase 3.
 - Si durante la construcción hay que cambiar el diseño aprobado, propón el cambio y espera aprobación.
+
+## Perfil
+
+Elige por lo que hace la aplicación, no por quién la usa: que sea personal no la convierte en Lite.
+
+- **Lite:** complejidad baja o moderada, con datos e integraciones fáciles de recuperar si algo falla.
+- **Standard:** basta una de estas condiciones: procesamiento especializado (audio, vídeo o señales en tiempo real), datos sensibles (salvo la excepción de gobernanza para datos guardados solo en el dispositivo), integraciones de las que depende la función principal, o un uso en el que un fallo no se puede repetir, como un evento en vivo. Añade pruebas de integración, casos límite y revisión independiente en hitos importantes.
+
+En duda, elige Lite y aplica controles Standard a la función crítica. El detalle está en [gobernanza](governance/GOVERNANCE.md).
 
 ## Bloques
 

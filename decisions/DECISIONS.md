@@ -34,7 +34,7 @@ D016: política de versión adoptada; excepciones registradas; decisiones/requis
 
 ## D023–D029 — consolidación compatible del checkpoint DEL-004
 
-Estado: APPROVED mediante el checkpoint y PERSISTED en rama candidata; ACTIVE al integrar en main.
+Estado: APPROVED mediante el checkpoint y ACTIVE desde la integración en main (PR #3, 1150535, 2026-12-22).
 
 Origen: checkpoint aprobado RECOVERED_CONSOLIDATED, fidelidad textual histórica no certificada. Se condensan los 62 identificadores y propósitos compatibles, integrándolos en políticas existentes. No se certifica literalidad ni ejecución de pruebas/paquetes anteriores. Referencias: [entrada](../ENTRYPOINT.md), [dirección](../core/PROJECT_DIRECTION.md), [gobernanza](../governance/GOVERNANCE.md), [eficiencia](../core/RESOURCE_EFFICIENCY.md).
 
@@ -116,7 +116,7 @@ Origen: checkpoint aprobado RECOVERED_CONSOLIDATED, fidelidad textual histórica
 
 ## ADF-D030 — Filosofía de aplicaciones personales
 
-Filosofía aprobada por PO el 2026-12-19; texto en [README](../README.md). La relación detallada de esta sección se redactó el 2026-12-22 para corregir F-01, F-02 y F-08 de la revisión general: PROPOSED hasta que el PO acepte la PR que la incorpora. ACTIVE al integrar en main.
+Filosofía aprobada por PO el 2026-12-19; texto en [README](../README.md). La relación detallada de esta sección se redactó el 2026-12-22 para corregir F-01, F-02 y F-08 de la revisión general. Aceptada por PO al autorizar la fusión de la PR #3; ACTIVE desde 1150535 (2026-12-22).
 
 | Modifica | Antes | Ahora |
 |---|---|---|
@@ -139,10 +139,18 @@ Se conservan expresamente la precedencia de [principios](../core/PRINCIPLES.md),
 
 ## ADF-D031 — Diseño previo, bloques completos y uso universal
 
-Solicitada por PO el 2026-12-22. APPROVED en su propósito; redacción PROPOSED hasta aceptar la PR que la incorpora.
+Solicitada por PO el 2026-12-22 y aceptada al autorizar la fusión de la PR #3; ACTIVE desde 1150535.
 
 - D031.01 arquitectura y diseño visual se completan y aprueban juntos antes de escribir código de producto; excepciones proporcionales en [entrada](../ENTRYPOINT.md).
 - D031.02 desarrollo por bloques concretos y completos; bloque equivale a entrega vertical (P05, D025).
 - D031.03 el tamaño del bloque y la lectura selectiva reducen tokens sin omitir pruebas ni controles.
 - D031.04 ENTRYPOINT es suficiente por sí solo; los demás documentos aportan detalle bajo demanda.
 - D031.05 uso desde cualquier agente o dispositivo mediante mensaje copiable, archivo adjunto y AGENTS del proyecto. No garantiza compatibilidad no probada ni activa la configuración diferida por D022.
+
+## ADF-D032 — Ajustes de la fase 1 tras la primera prueba
+
+Aprobada por PO el 2026-12-22; ACTIVE al integrar en main. Origen: primera ejecución de VAL-01, registrada en [ROADMAP](../ROADMAP.md).
+
+- D032.01 [entrada](../ENTRYPOINT.md) explica cómo elegir perfil; el uso personal no implica Lite.
+- D032.02 la fase 1 separa lo pedido de lo propuesto y define una primera versión mínima.
+- D032.03 cada pregunta incluye una recomendación; el detalle de arquitectura espera a que se confirme el alcance.
