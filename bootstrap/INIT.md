@@ -1,28 +1,45 @@
-# INIT — protocolo candidato
-Entrada mínima: idea u objetivo. Opcionales: nombre, repositorio, restricciones, presupuesto, plataforma, preferencias. Consultar [entrada](../ENTRYPOINT.md), [principios](../core/PRINCIPLES.md), [gobernanza](../governance/GOVERNANCE.md), [eficiencia](../core/RESOURCE_EFFICIENCY.md) y [decisiones](../decisions/DECISIONS.md). DISCOVERY, FEASIBILITY, RESOURCE_SELECTION y PROJECT_SETUP se integran en INIT (D017.02). Checkpoints, contrato y confidencialidad aplican D017.03, D017.04 y D017.07.
-## Procedimiento
-| Paso | Acción y salida mínima |
+# INIT — iniciar una aplicación personal
+
+Entrada: idea u objetivo. Recuperar información disponible, preguntar solo lo indispensable; aplicar [entrada](../ENTRYPOINT.md), [dirección](../core/PROJECT_DIRECTION.md), [gobernanza](../governance/GOVERNANCE.md) y [eficiencia](../core/RESOURCE_EFFICIENCY.md).
+
+B00–B05 corresponden a la fase 1 de la entrada, B06–B09 a la fase 2 y B10–B12 preparan la fase 3. B00–B12 son actividades de referencia agrupables, iterables y adaptables según necesidad, no trece fases ni aprobaciones separadas.
+
+| Actividad | Resultado suficiente |
 |---|---|
-| B00 | Identificar revisión ADF, permisos, confidencialidad y ubicación autorizada de checkpoint; registrar estos datos. |
-| B01 | Descubrir problema, usuarios, objetivo, restricciones y exclusiones; ficha de producto. |
-| B02 | Investigar alternativas sin exponer información confidencial; registro de fuentes, hipótesis y límites. |
-| B03 | Clasificar riesgo y perfil según gobernanza; justificación. |
-| B04 | Evaluar viabilidad, dependencias y experimentos; dictamen y bloqueos. |
-| B05 | Comparar herramientas, tecnologías y agentes por tarea según D004/D015; alternativas, coste, seguridad, evidencia y selección justificada. |
-| B06 | Requisitos identificados y criterios de aceptación verificables. |
-| B07 | Arquitectura propuesta, contratos, alternativas y riesgos. |
-| B08 | Roles, autonomía, aprobaciones, controles aplicables y excepciones. |
-| B09 | Plan de entregas, dependencias, pruebas y siguiente acción. |
-| B10 | Tras aprobación, preparar repositorio independiente y [contrato documental mínimo](#contrato-documental-mínimo-v010). |
-| B11 | Verificar integridad, referencias, permisos, alcance y recuperabilidad según D016; leer de vuelta cambios y registrar evidencia. |
-| B12 | Presentar evidencia, límites y estado; solicitar aceptación y activar solo tras puertas aplicables de gobernanza. |
-## Persistencia previa a B10
-Conservar salidas B00–B09 en un único checkpoint acumulativo en ubicación autorizada, local o archivo entregado al usuario para guardar fuera del chat. Actualizar al menos al cerrar B04 y B09, antes de cambio de agente o interrupción prevista, y ante decisión material. Incluir revisión ADF, ID provisional, paso, salidas, propuestas/aprobaciones diferenciadas, evidencias, restricciones, riesgos, pendientes y próxima acción. Sin secretos; si no existe almacenamiento autorizado, entregar checkpoint recuperable al usuario y confirmar conservación antes de avanzar a siguiente grupo. Al reanudar verificar referencia y continuar desde último paso comprobado. Transferir al repositorio en B10 sin duplicar fuentes.
-## Contrato documental mínimo v0.1.0
-Essential: README (objetivo, alcance, requisitos, arquitectura, recursos, seguridad/riesgos y validación, o enlaces a sus secciones canónicas); AGENTS (instrucciones, límites, referencia ADF y ENTRYPOINT); ROADMAP (entregas, dependencias, aceptación y registro de puertas por entrega según gobernanza); STATUS (fase, entrega, estado, bloqueos, última decisión, próxima acción); docs/DECISIONS.md (ID, texto, estado de decisión, aprobación, fecha, modificaciones y evidencia). CHANGELOG al publicar primera versión.
-Standard: Essential más docs/REQUIREMENTS.md, ARCHITECTURE.md, RESOURCES.md, VALIDATION.md; DESIGN, SECURITY y RISKS cuando aplicables; README referencia en vez de duplicar.
-Advanced: Standard más SECURITY.md y RISKS.md, contratos y evidencia estructurada adecuados al producto; DESIGN si aplica.
-Todos: .adf/project.yaml mínimo con project_id, framework.name, framework.repository, framework.version (literal candidate para desarrollo sin publicación; versión SemVer de tag publicado para prerelease o release), framework.ref (commit verificable), framework.entrypoint, framework.update_policy (manual por defecto), schema_version (1). AGENTS referencia ese archivo y ENTRYPOINT en la revisión adoptada. .adf/policy.yaml y state.yaml estructurados se difieren hasta contrato posterior; mientras tanto política en AGENTS y estado canónico en STATUS. No inventar esquemas adicionales ni crear archivos vacíos. Registrar responsables, agentes, fase, bloque, calidad y revisión verificable donde corresponda. Si se adopta candidata, exigir autorización y referencia persistente (tag o rama retenida con commit verificable).
-## Permisos y aceptación
-Antes de B02 clasificar confidencialidad; si desconocida, no transmitir datos de proyecto a servicios externos hasta aclarar. Investigación pública genérica permitida dentro de autorización; escrituras solo tras aprobación del alcance. Iterar ante evidencia nueva. No modificar ADF ni iniciar implementación de producto sin autorización. Bloquear ante permisos, referencia o evidencia obligatoria ausentes.
-Aceptación: objetivos, requisitos, arquitectura, recursos, riesgos y plan aprobados según impacto; repositorio independiente con instrucciones, decisiones, estado y versión verificables; recuperación sin chat; controles G0–G8 aplicables registrados; sin secretos ni proveedor obligatorio.
+| B00–B01 | Identidad, revisión ADF, permisos, problema, usuario, objetivo, alcance, restricciones y roadmap preliminar. |
+| B02–B05 | Alternativas pertinentes, perfil/riesgo, viabilidad, recursos adecuados y experimentos solo ante incertidumbre material. |
+| B06–B09 | Requisitos y criterios observables, arquitectura modular, diseño visual de pantallas y flujos (o motivo si no hay interfaz), decisiones materiales, lista ordenada de bloques y pruebas pertinentes. Aprobación conjunta del PO antes de escribir código de producto. |
+| B10–B12 | Repositorio independiente, documentación mínima, persistencia y recuperación comprobadas, pendientes y primera entrega autorizada. |
+
+Antes de investigar externamente proteger confidencialidad; sin exponer datos privados si se desconoce autorización. No construir infraestructura para funciones futuras; solo resolver bloqueos indispensables.
+
+## Documentación mínima
+
+Lite: objetivo/alcance, requisitos y arquitectura suficientes, recursos/riesgos pertinentes, instrucciones, perfil y revisión adoptada, roadmap con criterios y evidencia por entrega, decisiones materiales, estado y siguiente acción. AGENTS es obligatorio; README, ROADMAP, STATUS y DECISIONS son ubicaciones recomendadas; consolidar si es fácil recuperar información. Standard: separar requisitos, arquitectura, diseño, seguridad, riesgos, recursos, validación o decisiones solamente cuando complejidad y riesgo lo justifiquen. No generar archivos vacíos. CHANGELOG al publicar cuando sea útil.
+
+Ambos: AGENTS del proyecto es obligatorio y registra siempre perfil, versión ADF (candidate si no publicada), commit verificable con referencia persistente, entrypoint y política de actualización (manual por defecto). Si además se emplea .adf/project.yaml, AGENTS prevalece ante diferencias; conservar project_id, framework.name/repository/version/ref/entrypoint/update_policy, schema_version compatible; candidate si no publicada. YAML/JSON adicionales no obligatorios; no migrar formatos sin beneficio.
+
+### AGENTS del proyecto
+
+Es lo que permite continuar con cualquier agente y desde cualquier dispositivo. Crear en la raíz del repositorio y completar:
+
+```markdown
+# Instrucciones para agentes
+
+Este proyecto usa ADF. Lee y sigue la guía en esta revisión:
+https://raw.githubusercontent.com/Andres0203/AI-Development-Framework/<commit>/ENTRYPOINT.md
+
+- Versión ADF: candidate (<commit>)
+- Actualización de ADF: manual
+- Perfil: <Lite o Standard, y motivo>
+- Diseño aprobado: <enlace a arquitectura y diseño visual, y fecha>
+- Comandos: <instalar, ejecutar, probar>
+- Límites propios: <datos sensibles, servicios, restricciones>
+
+Antes de trabajar lee STATUS.md. Desarrolla un bloque completo cada vez.
+Al terminar actualiza STATUS.md y ROADMAP.md y guarda en Git.
+```
+
+STATUS contiene último bloque cerrado, bloque actual, pendientes, bloqueos y próxima acción. Si una herramienta no lee AGENTS.md por sí sola, crear el archivo que use (por ejemplo CLAUDE.md o GEMINI.md) con la única línea `@AGENTS.md`, sin duplicar contenido.
+
+Antes del repositorio, conservar en un checkpoint autorizado solo información material que no pueda recuperarse ante interrupción; sin secretos. No duplicar una vez persistido. Después de aprobar decisiones relevantes, ejecutar acciones derivadas autorizadas y comenzar la primera funcionalidad cuando esté incluida en alcance. No repetir actividades cerradas ni iniciar cambios fuera del permiso.

@@ -1,26 +1,42 @@
-# Gobernanza
-Product Owner humano autoridad final. Roles dinámicos: Product Owner, Technical Lead, Project Manager, Software Architect, Research Specialist, UX/UI Designer, Software Engineer, QA Engineer, Security Reviewer, Independent Reviewer, DevOps Engineer, Knowledge Manager, Resource Manager. Asignar solo los necesarios.
-A0 consulta sin cambios; A1 propuesta; A2 implementación delimitada aprobada; A3 implementación, pruebas y corrección supervisadas; A4 autonomía controlada dentro de límites.
-C0 operativo delegado; C1 reversible delegable; C2 técnico relevante: delegado solo si autorización y riesgo lo permiten, de lo contrario Product Owner; C3 estratégico humano; C4 crítico humano y controles adicionales.
-No ampliar alcance, cambiar requisitos/arquitectura aprobados, introducir costes, borrar datos o cambiar permisos unilateralmente. Producción según política y riesgo. Escalar conflictos, riesgos imprevistos, imposibilidad de verificar, irreversibilidad, fallos repetidos, permisos/credenciales/costes; aportar evidencia, alternativas y recomendación.
-## Riesgo y perfil
-Clasificar por mayor impacto plausible, considerando incertidumbre, reversibilidad, datos, usuarios y producción; justificar y reevaluar ante cambios.
-| Riesgo | Criterio | Perfil por defecto |
+# Gobernanza y calidad
+
+El Product Owner (PO) mantiene autoridad sobre objetivos, decisiones materiales y publicación. Asignar funciones de dirección, implementación, revisión u otras solo cuando aporten valor.
+
+## Perfiles (solo dos)
+
+| | Lite | Standard |
 |---|---|---|
-| Bajo | Local, reversible, sin datos sensibles ni consecuencias materiales | Essential |
-| Medio | Integraciones o persistencia, impacto limitado y recuperable | Standard |
-| Alto | Datos sensibles, pérdida material, servicio relevante o recuperación difícil | Advanced |
-| Crítico | Daño físico, pérdida irreversible grave, seguridad crítica o impacto sistémico | Advanced |
-Perfil puede aumentar por complejidad; reducir solo con justificación aprobada sin eliminar controles. Si incertidumbre material impide clasificar, elevar provisionalmente y resolver antes de implementar.
-## Puertas
-G0 alcance; G1 requisitos/aceptación; G2 viabilidad/riesgo; G3 diseño; G4 implementación; G5 verificación técnica; G6 auditoría independiente; G7 validación funcional/experimental; G8 aceptación/cierre.
-M = obligatorio en fase aplicable; C = condicional con justificación registrada.
-| Riesgo | G0 | G1 | G2 | G3 | G4 | G5 | G6 | G7 | G8 |
-|---|---|---|---|---|---|---|---|---|---|
-| Bajo | M | M | M | C | M | M | C | M | M |
-| Medio | M | M | M | C | M | M | C | M | M |
-| Alto | M | M | M | C | M | M | C | M | M |
-| Crítico | M | M | M | C | M | M | M | M | M |
-G3 obligatorio si se introduce o modifica diseño relevante (UX solo si existe interfaz). G6 obligatorio para cambios significativos de alto riesgo y entregas críticas; también cuando política o aprobación lo exige. G7 verifica resultado de la entrega, no exige producto terminado para Bootstrap. G4/G5 de Bootstrap se refieren a documentos y configuración, no código futuro. Registrar en ROADMAP.md por entrega puerta, aplicabilidad, criterio, responsable y evidencia; no aplicable requiere motivo por fase/naturaleza/impacto. No omitir controles críticos; escalar dudas. G8 bloqueado por evidencia obligatoria ausente o ERROR/CRITICAL. Separar especificación, implementación, CI, revisión independiente y aceptación; el implementador no es única evidencia de su trabajo.
-Estados de trabajo: PROPOSED, APPROVED, READY, IN_PROGRESS, BLOCKED, IN_REVIEW, CHANGES_REQUIRED, VERIFIED, ACCEPTED, CLOSED, DEFERRED, CANCELLED, SUPERSEDED. Son distintos de estados de decisión D016; indicar dominio en registros. Aprobaciones individual, agrupada, módulo, política, excepción; preferir agrupación según D015, conservar aprobación humana de alto impacto.
-Integridad: [D016](../decisions/DECISIONS.md). Agentes gestionan taxonomías internamente y presentan al usuario decisiones materiales, no códigos innecesarios.
+| Aplicación | Personal de complejidad baja/moderada | Procesamiento especializado, datos sensibles, integraciones o fiabilidad exigente |
+| Plan y diseño | Esencial y modular sencillo | Estructurado, contratos solo cuando necesarios |
+| Pruebas | Lógica relevante, datos y flujos principales, validación real | Además integración, casos límite relevantes e independencia en hitos significativos |
+| Documentación | Mínima suficiente | Técnica selectiva |
+| Seguridad | Básica proporcional | Adaptada a riesgos específicos |
+
+Mismo objetivo de calidad profesional; Lite puede aplicar controles Standard a una función crítica. Standard no significa empresarial. Clasificar riesgo por mayor impacto plausible: bajo local reversible; medio persistencia/integración recuperable; alto datos sensibles, pérdida material o recuperación difícil; crítico daño físico, pérdida irreversible grave o seguridad crítica. Considerar incertidumbre, exposición y reversibilidad. Aplicar controles críticos en cualquier perfil.
+
+Relación riesgo-perfil: bajo o medio, Lite salvo que se cumpla un criterio de Standard; alto o crítico, Standard. Datos sensibles: salud, financieros, credenciales, biométricos o personales de terceros. Excepción: si solo se guardan en el dispositivo, sin transmisión externa ni conexión con cuentas, puede usarse Lite justificándolo y aplicando controles Standard a su almacenamiento, copia y recuperación. La excepción cambia el perfil, no el riesgo ni las auditorías que este exige.
+
+## Autonomía aprobada
+
+| Nivel | Regla |
+|---|---|
+| A0 | Decisión operativa rutinaria: ejecutar sin preguntar. |
+| A1 | Técnica reversible de bajo riesgo: resolver, ejecutar e informar. |
+| A2 | Funcional/arquitectónica significativa: agrupar y solicitar aprobación conjunta. |
+| A3 | Crítica, irreversible, destructiva, reducción o cambio de controles de seguridad, coste adicional o fuera de alcance: aprobación explícita. |
+
+Corregir un fallo de seguridad sin reducir ni cambiar controles se clasifica como cualquier corrección (A0–A2). Sustituye escala histórica A0–A4: allí A3 significaba implementación supervisada; aquí, aprobación explícita. Interpretar autorizaciones previas por alcance textual original. Autorización de unidad completa habilita documentación, commits, pruebas, correcciones y comprobación derivadas. No ampliar alcance, permisos o costes unilateralmente; no confundir aprobación de entrega con permiso de merge/release. Escalar riesgo material, conflicto no resoluble, permiso o evidencia indispensable ausente. No volver a pedir autorización de operaciones ya aprobadas.
+
+## Seguridad, calidad y aceptación
+
+Proteger credenciales/claves, datos personales/financieros/de salud, integridad, copias y recuperación, costes inesperados, entradas/respuestas externas y destrucción accidental. Controles adicionales por exposición y riesgo real, no por estándares corporativos por defecto.
+
+- REVIEW: identificar revisión, cambios, criterios, riesgos y evidencia; detectar desviaciones, corregir y verificar regresión relevante.
+- AUDIT: independencia real cuando aporte valor, en hitos significativos de Standard, cambios significativos de alto riesgo, entregas críticas y cuando una política/autorización vigente la exija. Registrar revisión, alcance, revisor, hallazgos y límites. Autoevaluación/CI no equivalen a auditoría independiente.
+- VALIDATE: comprobar criterios y entorno objetivo; lógica crítica, persistencia, flujos principales, pruebas de integración y límites con impacto, regresión y seguridad aplicables; validar en dispositivos reales. Registrar resultado satisfactorio, fallo, pendiente o no aplicable con motivo; no inventar evidencia.
+- INFO opcional; WARNING corregir o justificar riesgo residual; ERROR bloquea cierre; CRITICAL bloquea y escala. Corregir y repetir verificaciones afectadas. Reutilizar evidencia solo mientras revisión, componentes, alcance, dependencias y entorno sean aplicables.
+- G0–G8 como comprobaciones agrupables: alcance, criterios, viabilidad/riesgo, diseño aplicable, implementación, verificación, independencia si aplica, validación, aceptación. No nueve aprobaciones ni matriz obligatoria por entrega. Mínimo obligatorio en ambos perfiles: alcance y criterios (G0–G1), viabilidad y riesgo (G2), implementación y verificación (G4–G5), validación (G7) y cierre (G8). G3 si se introduce o modifica diseño relevante: arquitectura y diseño visual aprobados antes de implementar; G6 en los casos de AUDIT. Standard añade las pruebas de su perfil. Registrar en ROADMAP, junto a cada entrega, riesgo, criterios, resultado y evidencia; basta una línea cuando sea suficiente. No aplicable requiere motivo. No cerrar con evidencia obligatoria ausente o ERROR/CRITICAL. Aceptación humana cuando impacto/alcance la requiera; cierre rutinario delegado.
+
+Distinguir propuesta, aprobación, ejecución, persistencia, verificación, aceptación y cierre. Usar estados existentes cuando ayuden a recuperar trabajo: PROPOSED, APPROVED, READY, IN_PROGRESS, BLOCKED, IN_REVIEW, CHANGES_REQUIRED, VERIFIED, ACCEPTED, CLOSED, DEFERRED, CANCELLED, SUPERSEDED. No crear estados paralelos; [integridad](../decisions/DECISIONS.md).
+
+RELEASE: identificar versión candidata, dependencias, criterios, pruebas aplicables, riesgos residuales y recuperación (Git para documentos, respaldo/migración verificados para datos). Requiere autorización explícita de publicación. Diferenciar commit, PR, merge, tag, release, despliegue y activación. Comprobar publicación y registrar resultado real, SemVer y versiones independientes.
