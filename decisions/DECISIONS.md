@@ -136,3 +136,13 @@ Filosofía aprobada por PO el 2026-12-19; texto en [README](../README.md). La re
 También se derogan la semántica MUST/SHOULD/MAY, que las políticas ya no emplean, el formulario fijo de excepciones y el conteo fijo de documentos de DEL-004.
 
 Se conservan expresamente la precedencia de [principios](../core/PRINCIPLES.md), la accesibilidad como calidad que no se sacrifica, los límites de D005, los requisitos críticos, la seguridad, la integridad, los límites de autorización, la recuperación y los experimentos pendientes. Las autorizaciones históricas se interpretan por su alcance textual, no por la nueva numeración.
+
+## ADF-D031 — Diseño previo, bloques completos y uso universal
+
+Solicitada por PO el 2026-12-22. APPROVED en su propósito; redacción PROPOSED hasta aceptar la PR que la incorpora.
+
+- D031.01 arquitectura y diseño visual se completan y aprueban juntos antes de escribir código de producto; excepciones proporcionales en [entrada](../ENTRYPOINT.md).
+- D031.02 desarrollo por bloques concretos y completos; bloque equivale a entrega vertical (P05, D025).
+- D031.03 el tamaño del bloque y la lectura selectiva reducen tokens sin omitir pruebas ni controles.
+- D031.04 ENTRYPOINT es suficiente por sí solo; los demás documentos aportan detalle bajo demanda.
+- D031.05 uso desde cualquier agente o dispositivo mediante mensaje copiable, archivo adjunto y AGENTS del proyecto. No garantiza compatibilidad no probada ni activa la configuración diferida por D022.

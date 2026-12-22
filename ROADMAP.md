@@ -14,7 +14,7 @@ Objetivos de v0.1.0 y v0.2.0 se adaptan a esta consolidación sin multiplicació
 
 ## DEL-004: criterios vigentes
 
-Coherencia con README; solo Lite/Standard y autonomía A0–A3; cortes verticales; controles y documentación proporcionales; preservar decisiones compatibles y modificaciones trazables; integrar operaciones existentes sin archivos redundantes; verificar referencias, revisión base, concurrencia, persistencia y pendientes. El checkpoint RECOVERED_CONSOLIDATED anterior (AC004-01–14, WP-01–06) se adapta a estos resultados, conservando obligaciones compatibles de integridad, continuidad, autorización, evidencia y publicación. No exigir 26 archivos ni declarar ejecutados los paquetes originales.
+Diseño previo, bloques completos y uso desde cualquier agente (ADF-D031); coherencia con README; solo Lite/Standard y autonomía A0–A3; cortes verticales; controles y documentación proporcionales; preservar decisiones compatibles y modificaciones trazables; integrar operaciones existentes sin archivos redundantes; verificar referencias, revisión base, concurrencia, persistencia y pendientes. El checkpoint RECOVERED_CONSOLIDATED anterior (AC004-01–14, WP-01–06) se adapta a estos resultados, conservando obligaciones compatibles de integridad, continuidad, autorización, evidencia y publicación. No exigir 26 archivos ni declarar ejecutados los paquetes originales.
 
 ### Registro de la entrega
 
@@ -23,7 +23,7 @@ Riesgo medio (documental y recuperable, con efecto en los proyectos que adopten 
 | Control | Estado y evidencia |
 |---|---|
 | G0–G2 alcance, criterios, riesgo | Criterios anteriores; viabilidad documental sin dependencias externas. |
-| G3 diseño | Filosofía ADF-D030 aprobada; su relación detallada, pendiente de aceptación. |
+| G3 diseño | Filosofía ADF-D030 y propósito de ADF-D031 aprobados; su redacción detallada, pendiente de aceptación. |
 | G4–G5 implementación y verificación | Revisión general de 5a8ab21: CHANGES_REQUIRED, 1 ERROR y 8 WARNING (F-01–F-09). Correcciones incorporadas en esta PR; comprobación de enlaces e IDs en su descripción. |
 | G6 auditoría independiente | Condicional, no exigida por riesgo medio documental. Quien redactó las correcciones hizo también la revisión: no equivale a auditoría independiente. |
 | G7 validación | Pendiente: VAL-01 y VAL-03–06. |
@@ -37,7 +37,7 @@ Provienen de DEL-003 y se ejecutan sobre el commit final de la PR de DEL-004, qu
 
 | ID | Validación | Estado |
 |---|---|---|
-| VAL-01 | INIT ChatGPT por solicitud explícita | Pendiente |
+| VAL-01 | INIT ChatGPT con el mensaje de README; comprobar que diseña y pide aprobación antes de programar | Pendiente |
 | VAL-02 / EXP-02 | Activación abreviada/configuración permanente | Diferida D022, no cumplida |
 | VAL-03 | Recuperación en nueva conversación sin original | Pendiente |
 | VAL-04 | Independencia ADF/proyecto y ADF solo lectura | Pendiente |

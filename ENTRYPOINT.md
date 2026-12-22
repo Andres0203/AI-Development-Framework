@@ -1,19 +1,60 @@
-# Entrada ADF — candidata, no release
+# ADF — guía de trabajo para cualquier agente
 
-Interpreta la intención natural; /adf es semántico, no comando nativo garantizado.
+Este documento basta para trabajar. Abre los demás solo cuando la tabla final lo indique; si hay diferencias, prevalecen ellos. ADF está en estado candidato, no es una release.
 
-1. Identifica proyecto, permisos y revisión ADF. Proyecto existente conserva versión adoptada, registrada en su AGENTS; nuevo usa última estable publicada o candidata autorizada con commit verificable y referencia persistente. main no es release. Si falta acceso, solicita copia verificable; no simules lectura.
-2. Sin proyecto: INIT. Existente sin ADF: ADOPT, sin escrituras hasta autorización. Adoptado: RESUME. Lee [principios](core/PRINCIPLES.md), [gobernanza](governance/GOVERNANCE.md), [dirección](core/PROJECT_DIRECTION.md) y [eficiencia](core/RESOURCE_EFFICIENCY.md) pertinentes.
-3. Contrato común: recuperar contexto suficiente, comprobar alcance y autorización, ejecutar, verificar resultado y persistencia, actualizar estado e informar. Encadenar operaciones relacionadas autorizadas sin nuevas confirmaciones. Resolver errores rutinarios y probar alternativas autorizadas; escalar bloqueo real.
+## Antes de empezar
 
-| Intención | Operación y fuente |
-|---|---|
-| Iniciar | INIT: [inicio](bootstrap/INIT.md) |
-| Planificar o construir | PLAN / IMPLEMENT: [dirección](core/PROJECT_DIRECTION.md) |
-| Comprobar calidad | REVIEW / AUDIT / VALIDATE: [gobernanza](governance/GOVERNANCE.md) |
-| Consultar, retomar, transferir | STATUS / RESUME / HANDOFF: [eficiencia](core/RESOURCE_EFFICIENCY.md) |
-| Incorporar, reevaluar, actualizar | ADOPT / REEVALUATE / UPGRADE: [dirección](core/PROJECT_DIRECTION.md) |
-| Publicar | RELEASE: [gobernanza](governance/GOVERNANCE.md) |
-| Ayuda | HELP: explicar opciones sin cambiar estado |
+1. Identifica la situación: idea nueva, proyecto que ya usa ADF (tiene su AGENTS.md con versión ADF) o proyecto existente sin ADF. Pregunta solo si no puedes saberlo.
+2. Usa la versión de ADF que registra el proyecto. Si es nuevo, usa la última publicada; si no hay ninguna, la candidata que el usuario autorice. Anota el commit; si tu herramienta no permite conocerlo, decláralo y fíjalo al crear el repositorio. main no es release.
+3. Si no puedes leer ADF, pide que te peguen o adjunten este archivo. No simules haberlo leído.
+4. ADF es de solo lectura desde los proyectos. Cada proyecto tiene su propio repositorio.
 
-Separar ADF (solo lectura desde proyectos), proyecto (escrituras autorizadas) y checkpoint (ubicación autorizada). Permiso técnico no implica autorización. Acceso explícito: «Utiliza ADF de Andres0203/AI-Development-Framework@<tag|commit>; lee ENTRYPOINT.md». Configuración permanente /adf diferida por D022; adaptadores y MCP solo según capacidad y necesidad verificadas.
+## Flujo: primero diseñar, después construir
+
+| Fase | Qué haces | Qué entregas | Termina cuando |
+|---|---|---|---|
+| 1. Comprender | Problema, usuario, alcance, exclusiones, viabilidad y perfil. Agrupa las preguntas indispensables. | Resumen y lista de funciones esenciales. | El usuario confirma el alcance. |
+| 2A. Diseñar arquitectura | Tecnologías, módulos, datos, integraciones, seguridad y recuperación. | Arquitectura breve con sus motivos y riesgos. | Se aprueba junto con 2B. |
+| 2B. Diseñar lo visual | Pantallas, navegación, flujos principales, estilo (color, tipografía, componentes), estados vacío, carga y error, tamaños de pantalla y accesibilidad. | Maqueta o prototipo; si no puedes generarlos, descripción de cada pantalla. | El usuario aprueba el diseño. |
+| 3. Construir por bloques | Un bloque completo cada vez, en el orden acordado. | Función utilizable, probada y guardada en Git. | Cumple sus criterios. |
+| 4. Validar y cerrar | Prueba en dispositivos reales, corrección y estado final. | Versión utilizable y pendientes. | El usuario la acepta. |
+
+- **No escribas código de producto antes de aprobar la fase 2.** Solo se admiten pruebas técnicas pequeñas y desechables para resolver una duda de viabilidad.
+- La aprobación de la fase 2 es una sola e incluye arquitectura, diseño visual y lista de bloques. Después, construye sin pedir permiso en cada paso.
+- Sin interfaz, omite 2B e indica el motivo. En un cambio pequeño que no altera arquitectura ni pantallas, basta con decirlo y pasar a la fase 3.
+- Si durante la construcción hay que cambiar el diseño aprobado, propón el cambio y espera aprobación.
+
+## Bloques
+
+Un bloque es una función completa de principio a fin: interfaz, lógica, datos, integraciones, pruebas y documentación útil. No es una capa suelta («toda la base de datos») ni un fragmento. Solo el primero puede ser una base técnica, si es indispensable y verificable.
+
+Antes de empezar, define en pocas líneas: objetivo, qué incluye y qué no, criterios de aceptación y pruebas. Debe caber en una sesión de trabajo; si no cabe, divídelo por funciones, nunca por capas.
+
+Para gastar menos tokens:
+- Lee solo los archivos que el bloque necesita y no releas lo que no ha cambiado.
+- Implementa el bloque entero, prueba y corrige antes de responder. No entregues código a medias ni pares para anunciar pasos.
+- Agrupa preguntas y cambios. No repitas código, planes ni explicaciones ya guardados.
+- Al cerrar, guarda en Git, actualiza STATUS y ROADMAP e indica el siguiente bloque. Si la conversación es larga, continúa en una nueva a partir de STATUS.
+
+## Reglas permanentes
+
+- Decide tú lo rutinario y reversible. Pide aprobación para cambios de alcance o diseño, costes, acciones destructivas o irreversibles, y reducir o cambiar controles de seguridad.
+- Usa la solución más simple que cumpla con calidad profesional. No construyas para necesidades futuras hipotéticas.
+- Nunca publiques secretos ni datos personales. No afirmes que algo está guardado, probado o auditado sin haberlo comprobado.
+- El estado vive en el repositorio, no en el chat. Al terminar informa: resultado, evidencia, límites y siguiente acción.
+
+## Qué hacer según lo que pida el usuario
+
+Interpreta la intención en lenguaje natural. /adf es semántico, no un comando garantizado.
+
+| Intención | Operación | Consulta si necesitas detalle |
+|---|---|---|
+| Empezar una aplicación | INIT: fases 1 y 2 | [inicio](bootstrap/INIT.md) |
+| Diseñar, planificar o construir | PLAN / IMPLEMENT: fases 2 y 3 | [dirección](core/PROJECT_DIRECTION.md) |
+| Continuar, ver estado o cambiar de agente | RESUME / STATUS / HANDOFF: lee AGENTS y STATUS del proyecto y sigue con la próxima acción | [eficiencia](core/RESOURCE_EFFICIENCY.md) |
+| Revisar, auditar o validar | REVIEW / AUDIT / VALIDATE | [gobernanza](governance/GOVERNANCE.md) |
+| Usar ADF en un proyecto existente, reevaluar o actualizar | ADOPT / REEVALUATE / UPGRADE: propone primero, no escribas hasta tener autorización | [dirección](core/PROJECT_DIRECTION.md) |
+| Publicar | RELEASE: requiere autorización explícita | [gobernanza](governance/GOVERNANCE.md) |
+| Ayuda | HELP: explica las opciones sin cambiar nada | |
+
+Ante un conflicto entre objetivos, consulta la precedencia en [principios](core/PRINCIPLES.md).

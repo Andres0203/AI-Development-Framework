@@ -1,6 +1,6 @@
 # Instrucciones para agentes de ADF
 
-Aplica [README](README.md), [entrada](ENTRYPOINT.md), [principios](core/PRINCIPLES.md), [gobernanza](governance/GOVERNANCE.md), [dirección](core/PROJECT_DIRECTION.md) y [eficiencia](core/RESOURCE_EFFICIENCY.md). Construye aplicaciones personales profesionales, modulares, estables y mantenibles; prioriza funcionalidades completas. Solo Lite y Standard.
+Si vienes a desarrollar una aplicación, lee [ENTRYPOINT](ENTRYPOINT.md) y síguelo: es suficiente para trabajar. Este archivo rige además el mantenimiento de ADF, que aplica [principios](core/PRINCIPLES.md), [gobernanza](governance/GOVERNANCE.md), [dirección](core/PROJECT_DIRECTION.md) y [eficiencia](core/RESOURCE_EFFICIENCY.md) según lo que cambie. Construye aplicaciones personales profesionales, modulares, estables y mantenibles; diseña arquitectura e interfaz antes de construir y desarrolla por bloques completos. Solo Lite y Standard.
 
 Ejecuta las acciones autorizadas hasta un resultado comprobado o un bloqueo real. No solicites aprobaciones rutinarias ni detengas la ejecución para anunciar un paso ejecutable. Recupera contexto necesario, conserva decisiones vigentes y documenta solo lo útil. Informa resultados, evidencia, límites y próxima acción; indica cuándo continuar en la misma conversación/tarea o abrir otra.
 
